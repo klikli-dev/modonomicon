@@ -99,6 +99,7 @@ public final class ScholarshipRows {
                 null,
                 hookRow != null ? hookRow.missing() : null,
                 firstAction(hookRows),
+                factId,
                 display.tooltip().orElse(null)
         );
         if (actionNode != null) {
@@ -135,6 +136,7 @@ public final class ScholarshipRows {
                 descriptionOr(display, List.of()),
                 forceMet || current >= threshold,
                 new ScholarshipRow.Progress(shown, threshold),
+                null,
                 null,
                 null,
                 display.tooltip().orElse(null)
@@ -308,6 +310,7 @@ public final class ScholarshipRows {
                 Component.translatable(Gui.SCHOLARSHIP_STAGE_TITLE, nodeName, stageName),
                 descriptionOr(display, List.of()),
                 met,
+                null,
                 null,
                 null,
                 null,
