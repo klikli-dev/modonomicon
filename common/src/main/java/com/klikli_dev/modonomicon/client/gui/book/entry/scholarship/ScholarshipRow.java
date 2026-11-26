@@ -9,7 +9,6 @@ package com.klikli_dev.modonomicon.client.gui.book.entry.scholarship;
 import com.klikli_dev.modonomicon.research.data.ResearchGroupDefinition;
 import com.klikli_dev.modonomicon.research.tooltip.ScholarshipTooltip;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -27,7 +26,7 @@ import java.util.List;
  * @param progress optional progress, shown as count on the icon and in the tooltip, e.g. 3/5
  * @param missing  optional line stating what is still missing, defaults to a generic line
  * @param action   optional action the click on the row asks for, see {@link ScholarshipRowAction}
- * @param factId   the research fact the row is a requirement for, or null if the row is not a fact. Used to grant the fact to players with game master permission
+ * @param grant    what shift-clicking the row satisfies for players with game master permission, or null if it cannot be satisfied that way, see {@link ScholarshipRowGrant}
  * @param tooltip  optional tooltip layout of this row, overrides the layout of the book, null if the row uses the book layout
  */
 public record ScholarshipRow(
@@ -39,7 +38,7 @@ public record ScholarshipRow(
         @Nullable Progress progress,
         @Nullable Component missing,
         @Nullable ScholarshipRowAction action,
-        @Nullable Identifier factId,
+        @Nullable ScholarshipRowGrant grant,
         @Nullable ScholarshipTooltip tooltip
 ) {
 
@@ -54,38 +53,38 @@ public record ScholarshipRow(
     }
 
     public ScholarshipRow withGroup(ResearchGroupDefinition group) {
-        return new ScholarshipRow(group, this.icons, this.title, this.details, this.met, this.progress, this.missing, this.action, this.factId, this.tooltip);
+        return new ScholarshipRow(group, this.icons, this.title, this.details, this.met, this.progress, this.missing, this.action, this.grant, this.tooltip);
     }
 
     public ScholarshipRow withIcons(List<ScholarshipIcon> icons) {
-        return new ScholarshipRow(this.group, icons, this.title, this.details, this.met, this.progress, this.missing, this.action, this.factId, this.tooltip);
+        return new ScholarshipRow(this.group, icons, this.title, this.details, this.met, this.progress, this.missing, this.action, this.grant, this.tooltip);
     }
 
     public ScholarshipRow withTitle(Component title) {
-        return new ScholarshipRow(this.group, this.icons, title, this.details, this.met, this.progress, this.missing, this.action, this.factId, this.tooltip);
+        return new ScholarshipRow(this.group, this.icons, title, this.details, this.met, this.progress, this.missing, this.action, this.grant, this.tooltip);
     }
 
     public ScholarshipRow withDetails(List<Component> details) {
-        return new ScholarshipRow(this.group, this.icons, this.title, details, this.met, this.progress, this.missing, this.action, this.factId, this.tooltip);
+        return new ScholarshipRow(this.group, this.icons, this.title, details, this.met, this.progress, this.missing, this.action, this.grant, this.tooltip);
     }
 
     public ScholarshipRow withMet(boolean met) {
-        return new ScholarshipRow(this.group, this.icons, this.title, this.details, met, this.progress, this.missing, this.action, this.factId, this.tooltip);
+        return new ScholarshipRow(this.group, this.icons, this.title, this.details, met, this.progress, this.missing, this.action, this.grant, this.tooltip);
     }
 
     public ScholarshipRow withProgress(@Nullable Progress progress) {
-        return new ScholarshipRow(this.group, this.icons, this.title, this.details, this.met, progress, this.missing, this.action, this.factId, this.tooltip);
+        return new ScholarshipRow(this.group, this.icons, this.title, this.details, this.met, progress, this.missing, this.action, this.grant, this.tooltip);
     }
 
     public ScholarshipRow withMissing(@Nullable Component missing) {
-        return new ScholarshipRow(this.group, this.icons, this.title, this.details, this.met, this.progress, missing, this.action, this.factId, this.tooltip);
+        return new ScholarshipRow(this.group, this.icons, this.title, this.details, this.met, this.progress, missing, this.action, this.grant, this.tooltip);
     }
 
     public ScholarshipRow withAction(@Nullable ScholarshipRowAction action) {
-        return new ScholarshipRow(this.group, this.icons, this.title, this.details, this.met, this.progress, this.missing, action, this.factId, this.tooltip);
+        return new ScholarshipRow(this.group, this.icons, this.title, this.details, this.met, this.progress, this.missing, action, this.grant, this.tooltip);
     }
 
     public ScholarshipRow withTooltip(@Nullable ScholarshipTooltip tooltip) {
-        return new ScholarshipRow(this.group, this.icons, this.title, this.details, this.met, this.progress, this.missing, this.action, this.factId, tooltip);
+        return new ScholarshipRow(this.group, this.icons, this.title, this.details, this.met, this.progress, this.missing, this.action, this.grant, tooltip);
     }
 }
