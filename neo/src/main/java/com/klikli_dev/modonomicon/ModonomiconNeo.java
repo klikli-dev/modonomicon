@@ -42,7 +42,8 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
+import net.neoforged.neoforge.event.entity.player.AdvancementEvent.AdvancementProgressEvent;
+import net.neoforged.neoforge.event.entity.player.AdvancementEvent.AdvancementProgressEvent.ProgressType;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -115,12 +116,23 @@ public class ModonomiconNeo {
             if (e.getLevel() instanceof Level level && level.dimension() == Level.OVERWORLD) {
                 BookUnlockStateManager.get().saveData = null;
                 BookVisualStateManager.get().saveData = null;
+                if (!level.isClientSide()) {
+                    BookUnlockStateManager.get().resetRuntimeState();
+                }
             }
         });
 
 
         //Advancement event handling for condition/unlock system
-        NeoForge.EVENT_BUS.addListener((AdvancementEvent.AdvancementEarnEvent e) -> BookUnlockStateManager.get().onAdvancement((ServerPlayer) e.getEntity()));
+        //NeoForge only fires AdvancementEarnEvent for advancements with display info, skipping displayless/hidden advancements.
+        //AdvancementProgressEvent fires for all advancements, so we listen to it instead.
+        NeoForge.EVENT_BUS.addListener((AdvancementProgressEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer serverPlayer &&
+                    ((e.getProgressType() == ProgressType.GRANT && e.getAdvancementProgress().isDone())
+                            || (e.getProgressType() == ProgressType.REVOKE && !e.getAdvancementProgress().isDone()))) {
+                BookUnlockStateManager.get().onAdvancement(serverPlayer);
+            }
+        });
 
         //We use server tick to flush the queue of players that need a book state sync
         NeoForge.EVENT_BUS.addListener(((ServerTickEvent.Post e) -> {

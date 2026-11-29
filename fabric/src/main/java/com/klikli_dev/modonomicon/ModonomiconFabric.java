@@ -95,6 +95,7 @@ public class ModonomiconFabric implements ModInitializer {
         ServerWorldEvents.UNLOAD.register((server, level) -> {
             if (level.dimension() == Level.OVERWORLD) {
                 BookUnlockStateManager.get().saveData = null;
+                BookUnlockStateManager.get().resetRuntimeState();
                 BookVisualStateManager.get().saveData = null;
             }
         });

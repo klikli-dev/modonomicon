@@ -33,7 +33,9 @@ import java.util.UUID;
 public class BookUnlockStateManager {
 
     private static final BookUnlockStateManager instance = new BookUnlockStateManager();
+    private static final long ADVANCEMENT_UPDATE_COOLDOWN_TICKS = 100L;
     private final Set<UUID> syncRequestedPlayers = new ObjectLinkedOpenHashSet<>();
+    private final Set<UUID> immediateAdvancementUpdatePlayers = new ObjectLinkedOpenHashSet<>();
     private final Set<UUID> advancementUpdateRequestedPlayers = new ObjectLinkedOpenHashSet<>();
     private final Object2LongArrayMap<UUID> lastAdvancementUpdateRequests = new Object2LongArrayMap<>();
     public BookStatesSaveData saveData;
@@ -41,6 +43,14 @@ public class BookUnlockStateManager {
 
     public static BookUnlockStateManager get() {
         return instance;
+    }
+
+    public void resetRuntimeState() {
+        this.syncRequestedPlayers.clear();
+        this.immediateAdvancementUpdatePlayers.clear();
+        this.advancementUpdateRequestedPlayers.clear();
+        this.lastAdvancementUpdateRequests.clear();
+        this.wasLoaded = false;
     }
 
     private BookUnlockStates getStateFor(Player player) {
@@ -127,15 +137,18 @@ public class BookUnlockStateManager {
     }
 
     public void onAdvancement(ServerPlayer player) {
-        var lastAdvancementUpdateRequest = this.lastAdvancementUpdateRequests.getOrDefault(player.getUUID(), 0);
-        this.lastAdvancementUpdateRequests.put(player.getUUID(), player.level().getGameTime());
+        var uuid = player.getUUID();
+        var gameTime = player.level().getGameTime();
+        var hasLastUpdate = this.lastAdvancementUpdateRequests.containsKey(uuid);
+        var lastAdvancementUpdate = this.lastAdvancementUpdateRequests.getOrDefault(uuid, 0L);
 
-        //If the player has not requested an update in the last 5 seconds, update immediately.
-        //If he has, add him to the queue to be updated later.
-        if (player.level().getGameTime() - lastAdvancementUpdateRequest > 100) { //100 ticks = 5 seconds
-            this.updateAndSyncFor(player);
+        // If the player has not requested an update in the last 5 seconds (or ever / time rewound),
+        // queue for an immediate update at the end of this tick so same-tick advancements coalesce.
+        // Otherwise, queue for the periodic 5-second update.
+        if (!hasLastUpdate || gameTime < lastAdvancementUpdate || gameTime - lastAdvancementUpdate > ADVANCEMENT_UPDATE_COOLDOWN_TICKS) {
+            this.immediateAdvancementUpdatePlayers.add(uuid);
         } else {
-            this.advancementUpdateRequestedPlayers.add(player.getUUID());
+            this.advancementUpdateRequestedPlayers.add(uuid);
         }
     }
 
@@ -168,18 +181,36 @@ public class BookUnlockStateManager {
 
     /**
      * If a player unlocks a lot of advancements in a short amount of time, the state update is delayed to prevent overload.
-     * This method then performs the update for all queued players.
+     * This method coalesces same-tick updates and performs periodic updates for all queued players.
      */
-    public void handleAdvancementUpdateRequestedPlayers(MinecraftServer server){
-        if (server.getTickCount() % 100 != 0) return; //We only update every 5 seconds (100 ticks)
+    public void handleAdvancementUpdateRequestedPlayers(MinecraftServer server) {
+        var list = server.getPlayerList();
+
+        if (!this.immediateAdvancementUpdatePlayers.isEmpty()) {
+            var immediatePlayers = List.copyOf(this.immediateAdvancementUpdatePlayers);
+            this.immediateAdvancementUpdatePlayers.clear();
+            for (UUID id : immediatePlayers) {
+                ServerPlayer player = list.getPlayer(id);
+                if (player != null) {
+                    this.lastAdvancementUpdateRequests.put(id, player.level().getGameTime());
+                    this.advancementUpdateRequestedPlayers.remove(id);
+                    this.updateAndSyncFor(player);
+                }
+            }
+        }
+
+        if (server.getTickCount() % ADVANCEMENT_UPDATE_COOLDOWN_TICKS != 0) return; //We only update every 5 seconds (100 ticks)
 
         if (!this.advancementUpdateRequestedPlayers.isEmpty()) {
-            var list = server.getPlayerList();
-            for (UUID id : this.advancementUpdateRequestedPlayers) {
-                ServerPlayer player = list.getPlayer(id);
-                if (player != null) this.updateAndSyncFor(player);
-            }
+            var delayedPlayers = List.copyOf(this.advancementUpdateRequestedPlayers);
             this.advancementUpdateRequestedPlayers.clear();
+            for (UUID id : delayedPlayers) {
+                ServerPlayer player = list.getPlayer(id);
+                if (player != null) {
+                    this.lastAdvancementUpdateRequests.put(id, player.level().getGameTime());
+                    this.updateAndSyncFor(player);
+                }
+            }
         }
     }
 

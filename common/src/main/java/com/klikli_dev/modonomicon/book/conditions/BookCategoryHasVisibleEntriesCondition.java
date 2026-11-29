@@ -64,6 +64,11 @@ public class BookCategoryHasVisibleEntriesCondition extends BookCondition {
     public ResourceLocation getType() {
         return ModonomiconConstants.Data.Condition.CATEGORY_HAS_VISIBLE_ENTRIES;
     }
+
+    @Override
+    public boolean requiresMultiPassUnlockTest() {
+        return true;
+    }
     
     @Override
     public boolean test(BookConditionContext context, Player player) {

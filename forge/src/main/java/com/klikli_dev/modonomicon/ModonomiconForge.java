@@ -39,7 +39,8 @@ import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.player.AdvancementEvent;
+import net.minecraftforge.event.entity.player.AdvancementEvent.AdvancementProgressEvent;
+import net.minecraftforge.event.entity.player.AdvancementEvent.AdvancementProgressEvent.ProgressType;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -120,12 +121,22 @@ public class ModonomiconForge {
             if (e.getLevel() instanceof Level level && level.dimension() == Level.OVERWORLD) {
                 BookUnlockStateManager.get().saveData = null;
                 BookVisualStateManager.get().saveData = null;
+                if (!level.isClientSide()) {
+                    BookUnlockStateManager.get().resetRuntimeState();
+                }
             }
         });
 
 
         //Advancement event handling for condition/unlock system
-        MinecraftForge.EVENT_BUS.addListener((AdvancementEvent.AdvancementEarnEvent e) -> BookUnlockStateManager.get().onAdvancement((ServerPlayer) e.getEntity()));
+        //Listen to AdvancementProgressEvent so displayless/hidden advancements are also handled consistently.
+        MinecraftForge.EVENT_BUS.addListener((AdvancementProgressEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer serverPlayer &&
+                    ((e.getProgressType() == ProgressType.GRANT && e.getAdvancementProgress().isDone())
+                            || (e.getProgressType() == ProgressType.REVOKE && !e.getAdvancementProgress().isDone()))) {
+                BookUnlockStateManager.get().onAdvancement(serverPlayer);
+            }
+        });
 
         //We use server tick to flush the queue of players that need a book state sync
         MinecraftForge.EVENT_BUS.addListener(((TickEvent.ServerTickEvent.Post e) -> {
