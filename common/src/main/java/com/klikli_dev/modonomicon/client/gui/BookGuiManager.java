@@ -80,7 +80,7 @@ public class BookGuiManager {
         }
 
         if (book == null || book.hasBuildFailed() || BookErrorManager.get().hasBlockingErrors(bookId)) {
-            Minecraft.getInstance().setScreenAndShow(new BookErrorScreen(bookId, book));
+            Minecraft.getInstance().gui.setScreen(new BookErrorScreen(bookId, book));
             return true;
         }
         return false;
@@ -211,7 +211,7 @@ public class BookGuiManager {
         openBookParentScreen.setCurrentCategoryScreen(new DummyBookCategoryNodeScreen(openBookParentScreen, openCategory));
 
         //Call after restoring state, to ensure the correct page etc display right away
-        Minecraft.getInstance().setScreenAndShow(openBookParentScreen);
+        Minecraft.getInstance().gui.setScreen(openBookParentScreen);
 
         //run additional init logic (e.g. unlock state determination)
         openBookParentScreen.onDisplay();
@@ -229,7 +229,7 @@ public class BookGuiManager {
         }
 
         //Call after restoring state, to ensure the correct page etc display right away
-        Minecraft.getInstance().setScreenAndShow(openBookParentScreen);
+        Minecraft.getInstance().gui.setScreen(openBookParentScreen);
 
         //run additional init logic (e.g. unlock state determination)
         openBookParentScreen.onDisplay();
@@ -567,7 +567,7 @@ public class BookGuiManager {
 
     public void closeParentScreen(BookParentScreen screen) {
         ClientServices.GUI.popGuiLayer();
-        Minecraft.getInstance().setScreenAndShow(null);
+        Minecraft.getInstance().gui.setScreen(null);
         this.openBookParentScreen = null;
 
         var state = BookVisualStateManager.get().getBookStateFor(this.player(), screen.getBook());
