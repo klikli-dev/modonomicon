@@ -69,7 +69,7 @@ public class FabricGuiHelper implements GuiHelper {
         if (multiLayerScreen.guiLayers.size() == 1) {
             //we are at the last layer, so we close the screen
             //we do this here because then the last screen gets the related events from mc / modloader
-            minecraft.setScreenAndShow(null);
+            minecraft.gui.setScreen(null);
         }
 
         var removed = multiLayerScreen.guiLayers.pop();
