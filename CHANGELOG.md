@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.3-2.23.2] - 2026-12-01
+### :bug: Bug Fixes
+- [`2ea9ca3`](https://github.com/klikli-dev/modonomicon/commit/2ea9ca3a6fcab37e9db22a9281595376c89d192c) - **gui**: prevent black screen flash when opening a GUI *(commit by [@Snownee](https://github.com/Snownee))*
+
+
 ## [release/v26.3-2.23.1] - 2026-11-23
 ### :bug: Bug Fixes
 - [`9e1c7c4`](https://github.com/klikli-dev/modonomicon/commit/9e1c7c4d4dc3099e28dc9393fca8e879354be363) - **gui**: stop side button scissor clipping the last pixel row/column *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2564,3 +2569,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.3-2.21.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.20.2...release/v26.3-2.21.0
 [release/v26.3-2.23.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.21.0...release/v26.3-2.23.0
 [release/v26.3-2.23.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.23.0...release/v26.3-2.23.1
+[release/v26.3-2.23.2]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.23.1...release/v26.3-2.23.2
