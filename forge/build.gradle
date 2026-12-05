@@ -138,6 +138,10 @@ test {
 
 tasks.withType(JavaCompile).configureEach {
     source(project(":common").sourceSets.main.allSource)
+    //REI has no Forge build for this Minecraft version, so the integration is only shipped on Fabric and NeoForge.
+    //RecipeViewerRegistry references the plugin class by name only, so excluding it here keeps the rest of the
+    //recipe viewer abstraction working without putting REI on the Forge classpath.
+    exclude '**/integration/recipeviewer/rei/**'
 }
 
 tasks.withType(Javadoc).configureEach {
@@ -148,6 +152,8 @@ tasks.named("sourcesJar", Jar) {
     //for some reason we need item textures in forge too for dev runtime, so we have to set a strategy
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(project(":common").sourceSets.main.allSource)
+    //keep the sources jar in sync with the compiled jar, which does not contain the REI integration
+    exclude '**/integration/recipeviewer/rei/**'
 }
 
 tasks.named('build').configure { dependsOn('jar') }

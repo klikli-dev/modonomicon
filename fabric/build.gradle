@@ -37,6 +37,12 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
 
+    //REI
+    compileOnly "dev.architectury:architectury-fabric:${architectury_version}"
+    compileOnly "me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
+    runtimeOnly "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
+
     //commonmark
     //make it available for compile/runtime classpath
     implementation "org.commonmark:commonmark:${commonmark_version}"

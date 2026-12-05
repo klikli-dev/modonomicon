@@ -50,6 +50,12 @@ versionRange="[${jei_version},)"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
+modId = "roughlyenoughitems"
+type = "optional"
+versionRange="[${rei_version},)"
+side = "CLIENT"
+
+[[dependencies.${mod_id}]]
 modId = "patchouli"
 type = "optional"
 versionRange="[${patchouli_version},)"
