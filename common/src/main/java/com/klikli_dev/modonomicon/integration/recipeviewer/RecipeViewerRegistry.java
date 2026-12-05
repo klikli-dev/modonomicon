@@ -31,6 +31,7 @@ public final class RecipeViewerRegistry {
 
     static {
         register("jei", "com.klikli_dev.modonomicon.integration.recipeviewer.jei.JeiRecipeViewerPlugin");
+        register("roughlyenoughitems", "com.klikli_dev.modonomicon.integration.recipeviewer.rei.ReiRecipeViewerPlugin");
     }
 
     private RecipeViewerRegistry() {

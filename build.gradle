@@ -59,6 +59,21 @@ subprojects {
             }
         }
         maven {
+            name = "Roughly Enough Items Maven"
+            url = 'https://maven.shedaniel.me/'
+            content {
+                includeGroup "me.shedaniel"
+                includeGroup "me.shedaniel.cloth"
+            }
+        }
+        maven {
+            name = "Architectury Maven"
+            url = 'https://maven.architectury.dev/'
+            content {
+                includeGroup "dev.architectury"
+            }
+        }
+        maven {
             name = "Fiber Config (Fabric) maven"
             url = "https://maven.modmuss50.me/"
             content {
