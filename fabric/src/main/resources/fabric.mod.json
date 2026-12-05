@@ -27,6 +27,12 @@
     ],
     "jei_mod_plugin": [
       "com.klikli_dev.modonomicon.integration.recipeviewer.jei.JeiRecipeViewerPlugin"
+    ],
+    "rei_client": [
+      "com.klikli_dev.modonomicon.integration.recipeviewer.rei.ReiRecipeViewerPlugin"
+    ],
+    "rei_common": [
+      "com.klikli_dev.modonomicon.integration.recipeviewer.rei.ReiCommonPlugin"
     ]
   },
   "mixins": [
