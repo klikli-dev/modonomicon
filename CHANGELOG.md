@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.1.2-2.24.0] - 2026-12-05
+### :sparkles: New Features
+- [`5d480a6`](https://github.com/klikli-dev/modonomicon/commit/5d480a694209fe8fe509499ad30ac19cf4495151) - **research**: let game masters shift-click requirements to grant their fact *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`4e2e404`](https://github.com/klikli-dev/modonomicon/commit/4e2e404dd72024cabf1e0edefd44aa8886baf345) - **research**: explain that consult-a-source requirements are fulfilled by opening the entry *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`9878b65`](https://github.com/klikli-dev/modonomicon/commit/9878b6580e9b0fbfd6886f389735562fa4ac059f) - **rei**: add Roughly Enough Items integration *(PR [#442](https://github.com/klikli-dev/modonomicon/pull/442) by [@Snownee](https://github.com/Snownee))*
+
+### :bug: Bug Fixes
+- [`7e1de91`](https://github.com/klikli-dev/modonomicon/commit/7e1de91337b97eb7c2007a309857676d24dd014c) - **gui**: clicking side buttons outside the safety margin no longer closes the book *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`3dea903`](https://github.com/klikli-dev/modonomicon/commit/3dea903ee7a2e9686c3536a67ccba49535b77a02) - **gui**: stop direct entry connections flickering while zooming *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`546b0ee`](https://github.com/klikli-dev/modonomicon/commit/546b0ee921560b3577e092ee0aa0eb6c51e382e3) - **research**: shift-click satisfies consult-a-source requirements *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`ad33509`](https://github.com/klikli-dev/modonomicon/commit/ad3350947b6ab1d6b2e5b6b54e8e5e998d739815) - **research**: raise counter requirements directly on shift-click *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.1.2-2.23.1] - 2026-11-23
 ### :bug: Bug Fixes
 - [`dcef017`](https://github.com/klikli-dev/modonomicon/commit/dcef0171e787b36553b139c3e4faa93ec708ca4a) - **gui**: stop side button scissor clipping the last pixel row/column *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2525,3 +2538,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.1.2-2.22.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.22.0...release/v26.1.2-2.22.1
 [release/v26.1.2-2.23.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.22.1...release/v26.1.2-2.23.0
 [release/v26.1.2-2.23.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.23.0...release/v26.1.2-2.23.1
+[release/v26.1.2-2.24.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.23.1...release/v26.1.2-2.24.0
