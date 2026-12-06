@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.1.2-2.24.1] - 2026-12-06
+### :bug: Bug Fixes
+- [`13ca667`](https://github.com/klikli-dev/modonomicon/commit/13ca667bd63c6afd0a00e9c0d0055caaa4cb63d7) - harden book and research saveData lookup against races and stale client state *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.1.2-2.24.0] - 2026-12-05
 ### :sparkles: New Features
 - [`5d480a6`](https://github.com/klikli-dev/modonomicon/commit/5d480a694209fe8fe509499ad30ac19cf4495151) - **research**: let game masters shift-click requirements to grant their fact *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2539,3 +2544,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.1.2-2.23.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.22.1...release/v26.1.2-2.23.0
 [release/v26.1.2-2.23.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.23.0...release/v26.1.2-2.23.1
 [release/v26.1.2-2.24.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.23.1...release/v26.1.2-2.24.0
+[release/v26.1.2-2.24.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.24.0...release/v26.1.2-2.24.1
