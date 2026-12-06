@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v1.21.1-1.123.3] - 2026-12-06
+### :bug: Bug Fixes
+- [`3995d35`](https://github.com/klikli-dev/modonomicon/commit/3995d355c621f68098db1b015e06a9d9ca72c4ae) - prevent null book save data on client overworld unload and server access *(PR [#443](https://github.com/klikli-dev/modonomicon/pull/443) by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v1.21.1-1.123.2] - 2026-11-29
 ### :bug: Bug Fixes
 - [`9ca431f`](https://github.com/klikli-dev/modonomicon/commit/9ca431fea7af10ed5419d8834fd850b58083a416) - handle displayless advancements and coalesce advancement unlock updates *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2487,3 +2492,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v1.21.1-1.123.0]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.122.0...release/v1.21.1-1.123.0
 [release/v1.21.1-1.123.1]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.0...release/v1.21.1-1.123.1
 [release/v1.21.1-1.123.2]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.1...release/v1.21.1-1.123.2
+[release/v1.21.1-1.123.3]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.2...release/v1.21.1-1.123.3
