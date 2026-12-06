@@ -26,20 +26,18 @@ import java.util.List;
 public class BookVisualStateManager {
 
     private static final BookVisualStateManager instance = new BookVisualStateManager();
-    public BookStatesSaveData saveData;
+    public volatile BookStatesSaveData saveData;
 
     public static BookVisualStateManager get() {
         return instance;
     }
 
     private BookVisualStates getStateFor(Player player) {
-        this.getSaveDataIfNecessary(player);
-        return this.saveData.getVisualStates(player.getUUID());
+        return this.getSaveData(player).getVisualStates(player.getUUID());
     }
 
     public BookStatesSaveData getSaveDataFor(Player player) {
-        this.getSaveDataIfNecessary(player);
-        return this.saveData;
+        return this.getSaveData(player);
     }
 
     public BookVisualState getBookStateFor(Player player, Book book) {
@@ -67,38 +65,45 @@ public class BookVisualStateManager {
     }
 
     public void setEntryStateFor(ServerPlayer player, BookEntry entry, EntryVisualState state) {
-        this.getStateFor(player).setEntryState(entry, state);
-        this.saveData.setDirty();
+        var data = this.getSaveData(player);
+        data.getVisualStates(player.getUUID()).setEntryState(entry, state);
+        data.setDirty();
     }
 
     public void setEntryUnreadFor(ServerPlayer player, BookEntry entry, boolean unread) {
-        this.getStateFor(player).setEntryUnread(entry, unread);
-        this.saveData.setDirty();
+        var data = this.getSaveData(player);
+        data.getVisualStates(player.getUUID()).setEntryUnread(entry, unread);
+        data.setDirty();
     }
 
     public void setCategoryUnreadFor(ServerPlayer player, BookCategory category, boolean unread) {
-        this.getStateFor(player).setCategoryUnread(category, unread);
-        this.saveData.setDirty();
+        var data = this.getSaveData(player);
+        data.getVisualStates(player.getUUID()).setCategoryUnread(category, unread);
+        data.setDirty();
     }
 
     public void setCategoryStateFor(ServerPlayer player, BookCategory category, CategoryVisualState state) {
-        this.getStateFor(player).setCategoryState(category, state);
-        this.saveData.setDirty();
+        var data = this.getSaveData(player);
+        data.getVisualStates(player.getUUID()).setCategoryState(category, state);
+        data.setDirty();
     }
 
     public void setBookStateFor(ServerPlayer player, Book book, BookVisualState state) {
-        this.getStateFor(player).setBookState(book, state);
-        this.saveData.setDirty();
+        var data = this.getSaveData(player);
+        data.getVisualStates(player.getUUID()).setBookState(book, state);
+        data.setDirty();
     }
 
     public void setBookmarksFor(ServerPlayer player, Book book, List<BookAddress> bookmarks) {
-        this.getStateFor(player).setBookmarks(book, bookmarks);
-        this.saveData.setDirty();
+        var data = this.getSaveData(player);
+        data.getVisualStates(player.getUUID()).setBookmarks(book, bookmarks);
+        data.setDirty();
     }
 
     public void addBookmarkFor(Player player, Book book, BookAddress bookmark) {
-        this.getStateFor(player).addBookmark(book, bookmark);
-        this.saveData.setDirty();
+        var data = this.getSaveData(player);
+        data.getVisualStates(player.getUUID()).addBookmark(book, bookmark);
+        data.setDirty();
     }
 
     public void updateVisibilityDrivenUnread(ServerPlayer player, Book book, BookVisibilitySnapshots before, BookVisibilitySnapshots after) {
@@ -108,8 +113,9 @@ public class BookVisualStateManager {
     }
 
     public boolean removeBookmarkFor(Player player, Book book, BookAddress bookmark) {
-        var result = this.getStateFor(player).removeBookmark(book, bookmark);
-        this.saveData.setDirty();
+        var data = this.getSaveData(player);
+        var result = data.getVisualStates(player.getUUID()).removeBookmark(book, bookmark);
+        data.setDirty();
         return result;
     }
 
@@ -121,19 +127,31 @@ public class BookVisualStateManager {
      * On the server will use the player reference to obtain the BookStatesSaveData from the overworld data storage.
      * Won't do anything on the client, clients get their save data set by the server via packet.
      */
-    private void getSaveDataIfNecessary(Player player) {
+    private BookStatesSaveData getSaveData(Player player) {
         //TODO: See LevelAttachmentsSavedData for how to implement save data or better TicketStorage
-        if (this.saveData == null) {
-            if (player instanceof ServerPlayer serverPlayer) {
-                this.saveData = serverPlayer.level().getServer().overworld().getDataStorage().computeIfAbsent(BookStatesSaveData.TYPE);
-            } else {
-                //this should not happen, we set an empty object to prevent a crash
-                this.saveData = new BookStatesSaveData();
+        if (player instanceof ServerPlayer serverPlayer) {
+            var server = serverPlayer.level() != null ? serverPlayer.level().getServer() : null;
+            if (server != null) {
+                var overworld = server.overworld();
+                if (overworld != null) {
+                    var data = overworld.getDataStorage().computeIfAbsent(BookStatesSaveData.TYPE);
+                    this.saveData = data;
+                    return data;
+                }
+            }
+        }
+        var data = this.saveData;
+        if (data == null) {
+            //this should not happen, we set an empty object to prevent a crash
+            data = new BookStatesSaveData();
+            this.saveData = data;
+            if (!(player instanceof ServerPlayer)) {
                 //and we request a sync
                 Services.NETWORK.sendToServer(RequestSyncBookStatesMessage.INSTANCE);
                 Modonomicon.LOG.error("Tried to get Modonomicon visual state save data for player on client side, but was not set. This should not happen. Requesting a sync from the server. Please re-open the book in a few seconds to see your progress.");
             }
         }
+        return data;
     }
 
 
