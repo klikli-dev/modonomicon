@@ -34,11 +34,12 @@ public class BookUnlockStateManager {
 
     private static final BookUnlockStateManager instance = new BookUnlockStateManager();
     private static final long ADVANCEMENT_UPDATE_COOLDOWN_TICKS = 100L;
+    private static final SavedData.Factory<BookStatesSaveData> SAVE_DATA_FACTORY = new SavedData.Factory<>(BookStatesSaveData::new, BookStatesSaveData::load, DataFixTypes.PLAYER);
     private final Set<UUID> syncRequestedPlayers = new ObjectLinkedOpenHashSet<>();
     private final Set<UUID> immediateAdvancementUpdatePlayers = new ObjectLinkedOpenHashSet<>();
     private final Set<UUID> advancementUpdateRequestedPlayers = new ObjectLinkedOpenHashSet<>();
     private final Object2LongArrayMap<UUID> lastAdvancementUpdateRequests = new Object2LongArrayMap<>();
-    public BookStatesSaveData saveData;
+    public volatile BookStatesSaveData saveData;
     private boolean wasLoaded = false;
 
     public static BookUnlockStateManager get() {
@@ -54,8 +55,7 @@ public class BookUnlockStateManager {
     }
 
     private BookUnlockStates getStateFor(Player player) {
-        this.getSaveDataIfNecessary(player);
-        return this.saveData.getUnlockStates(player.getUUID());
+        return this.getSaveData(player).getUnlockStates(player.getUUID());
     }
 
     public String getUnlockCodeFor(Player player, Book book) {
@@ -63,9 +63,10 @@ public class BookUnlockStateManager {
     }
 
     public Book applyUnlockCodeFor(ServerPlayer player, String unlockCode) {
-        var book = this.getStateFor(player).applyUnlockCode(unlockCode);
+        var data = this.getSaveData(player);
+        var book = data.getUnlockStates(player.getUUID()).applyUnlockCode(unlockCode);
         if (book != null) {
-            this.saveData.setDirty();
+            data.setDirty();
             this.syncFor(player);
         }
         return book;
@@ -77,8 +78,9 @@ public class BookUnlockStateManager {
 
     public void updateAndSyncFor(ServerPlayer player) {
         if (BookDataManager.get().areBooksBuilt()) {
-            this.getStateFor(player).update(player);
-            this.saveData.setDirty();
+            var data = this.getSaveData(player);
+            data.getUnlockStates(player.getUUID()).update(player);
+            data.setDirty();
             this.syncFor(player);
         } else {
             this.syncRequestedPlayers.add(player.getUUID());
@@ -91,8 +93,9 @@ public class BookUnlockStateManager {
     }
 
     public void resetFor(ServerPlayer player, Book book) {
-        this.getStateFor(player).reset(book);
-        this.saveData.setDirty();
+        var data = this.getSaveData(player);
+        data.getUnlockStates(player.getUUID()).reset(book);
+        data.setDirty();
         this.syncFor(player);
     }
 
@@ -156,22 +159,30 @@ public class BookUnlockStateManager {
      * On the server will use the player reference to obtain the BookStatesSaveData from the overworld data storage.
      * Won't do anything on the client, clients get their save data set by the server via packet.
      */
-    private void getSaveDataIfNecessary(Player player) {
-        if (this.saveData == null) {
-            if (player instanceof ServerPlayer serverPlayer) {
-
-                this.saveData = serverPlayer.getServer().overworld().getDataStorage().computeIfAbsent(
-                        new SavedData.Factory<>(BookStatesSaveData::new, BookStatesSaveData::load, DataFixTypes.PLAYER),
-                        BookStatesSaveData.ID
-                );
-            } else {
-                //this should not happen, we set an empty object to prevent a crash
-                this.saveData = new BookStatesSaveData();
+    private BookStatesSaveData getSaveData(Player player) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            var server = serverPlayer.getServer();
+            if (server != null) {
+                var overworld = server.overworld();
+                if (overworld != null) {
+                    var data = overworld.getDataStorage().computeIfAbsent(SAVE_DATA_FACTORY, BookStatesSaveData.ID);
+                    this.saveData = data;
+                    return data;
+                }
+            }
+        }
+        var data = this.saveData;
+        if (data == null) {
+            //this should not happen, we set an empty object to prevent a crash
+            data = new BookStatesSaveData();
+            this.saveData = data;
+            if (!(player instanceof ServerPlayer)) {
                 //and we request a sync
                 Services.NETWORK.sendToServer(RequestSyncBookStatesMessage.INSTANCE);
                 Modonomicon.LOG.error("Tried to get Modonomicon save data for player on client side, but was not set. This should not happen. Requesting a sync from the server. Please re-open the book in a few seconds to see your progress.");
             }
         }
+        return data;
     }
 
     public void onServerTickEnd(MinecraftServer server) {

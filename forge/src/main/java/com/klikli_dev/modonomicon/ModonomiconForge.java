@@ -118,12 +118,14 @@ public class ModonomiconForge {
         // this ensures that if another world is loaded the save data is taken from file
         // instead of bleeding in from the previous level
         MinecraftForge.EVENT_BUS.addListener((LevelEvent.Unload e) -> {
-            if (e.getLevel() instanceof Level level && level.dimension() == Level.OVERWORLD) {
+            //Only clear on server side: on the client this event also fires when switching dimensions
+            //(the client unloads the old dimension's ClientLevel), which would wipe the cached state.
+            //In singleplayer/LAN host client and server share the manager instance, so a client-side clear
+            //races with server-side updates during dimension changes and can throw NPE or poison server state (see #411, #443).
+            if (e.getLevel() instanceof Level level && !level.isClientSide() && level.dimension() == Level.OVERWORLD) {
                 BookUnlockStateManager.get().saveData = null;
                 BookVisualStateManager.get().saveData = null;
-                if (!level.isClientSide()) {
-                    BookUnlockStateManager.get().resetRuntimeState();
-                }
+                BookUnlockStateManager.get().resetRuntimeState();
             }
         });
 
