@@ -36,7 +36,7 @@ public class ResearchStateManager {
     private static final ResearchStateManager INSTANCE = new ResearchStateManager();
     private static final ThreadLocal<ToastCollection> TOAST_COLLECTION = new ThreadLocal<>();
 
-    public ResearchStatesSaveData saveData;
+    public volatile ResearchStatesSaveData saveData;
 
     public static ResearchStateManager get() {
         return INSTANCE;
@@ -47,23 +47,24 @@ public class ResearchStateManager {
      * from the server.
      */
     public PlayerResearchState getStateFor(Player player) {
-        this.getSaveDataIfNecessary(player);
-        return this.saveData.getFor(player.getUUID());
+        return this.getSaveData(player).getFor(player.getUUID());
     }
 
     public boolean grantFact(ServerPlayer player, Identifier factId) {
-        boolean changed = this.getStateFor(player).grantFact(factId);
+        var saveData = this.getSaveData(player);
+        boolean changed = saveData.getFor(player.getUUID()).grantFact(factId);
         if (changed) {
-            this.saveData.setDirty();
+            saveData.setDirty();
             collectToast(ToastTriggerType.FACT_GRANTED, factId, 0, ResearchDataManager.get().data().factToasts().containsKey(factId));
         }
         return changed;
     }
 
     public boolean revokeFact(ServerPlayer player, Identifier factId) {
-        boolean changed = this.getStateFor(player).revokeFact(factId);
+        var saveData = this.getSaveData(player);
+        boolean changed = saveData.getFor(player.getUUID()).revokeFact(factId);
         if (changed) {
-            this.saveData.setDirty();
+            saveData.setDirty();
         }
         return changed;
     }
@@ -72,36 +73,39 @@ public class ResearchStateManager {
      * Increments a value and returns true if the stored value actually changed. A zero increment changes nothing.
      */
     public boolean incrementValue(ServerPlayer player, Identifier valueId, int amount) {
-        var state = this.getStateFor(player);
+        var saveData = this.getSaveData(player);
+        var state = saveData.getFor(player.getUUID());
         int before = state.getValue(valueId);
         int after = state.incrementValue(valueId, amount);
         if (after == before) {
             return false;
         }
-        this.saveData.setDirty();
+        saveData.setDirty();
         collectToast(ToastTriggerType.VALUE_INCREMENTED, valueId, after, ResearchDataManager.get().data().valueToasts().containsKey(valueId));
         return true;
     }
 
     public int setValue(ServerPlayer player, Identifier valueId, int amount) {
-        var state = this.getStateFor(player);
-        int newValue = state.setValue(valueId, amount);
-        this.saveData.setDirty();
+        var saveData = this.getSaveData(player);
+        int newValue = saveData.getFor(player.getUUID()).setValue(valueId, amount);
+        saveData.setDirty();
         return newValue;
     }
 
     public boolean lockNode(ServerPlayer player, Identifier nodeId) {
-        boolean changed = this.getStateFor(player).lockNode(nodeId);
+        var saveData = this.getSaveData(player);
+        boolean changed = saveData.getFor(player.getUUID()).lockNode(nodeId);
         if (changed) {
-            this.saveData.setDirty();
+            saveData.setDirty();
         }
         return changed;
     }
 
     public boolean unlockNode(ServerPlayer player, Identifier nodeId) {
-        boolean changed = this.getStateFor(player).unlockNode(nodeId);
+        var saveData = this.getSaveData(player);
+        boolean changed = saveData.getFor(player.getUUID()).unlockNode(nodeId);
         if (changed) {
-            this.saveData.setDirty();
+            saveData.setDirty();
         }
         return changed;
     }
@@ -111,7 +115,8 @@ public class ResearchStateManager {
      * and resets. Stages that are no longer completed forget their granted effects, so they grant them again when completed anew.
      */
     public void setNodeStage(ServerPlayer player, Identifier nodeId, int stageIndex) {
-        var state = this.getStateFor(player);
+        var saveData = this.getSaveData(player);
+        var state = saveData.getFor(player.getUUID());
         state.setNodeStageIndex(nodeId, stageIndex);
 
         var node = ResearchDataManager.get().data().nodeDefinitions().get(nodeId);
@@ -120,7 +125,7 @@ public class ResearchStateManager {
                 state.forgetEffectsGranted(node.stages().get(i).id());
             }
         }
-        this.saveData.setDirty();
+        saveData.setDirty();
     }
 
     /**
@@ -154,7 +159,8 @@ public class ResearchStateManager {
     }
 
     private boolean reevaluatePass(ServerPlayer player) {
-        var state = this.getStateFor(player);
+        var saveData = this.getSaveData(player);
+        var state = saveData.getFor(player.getUUID());
         var data = ResearchDataManager.get().data();
         boolean changed = false;
 
@@ -174,7 +180,7 @@ public class ResearchStateManager {
         }
 
         if (changed) {
-            this.saveData.setDirty();
+            saveData.setDirty();
         }
         return changed;
     }
@@ -237,11 +243,12 @@ public class ResearchStateManager {
      * following automatic stages. Costs are not handled here, the caller consumes them.
      */
     public void completeManualStage(ServerPlayer player, ResearchData.NodeStageRule rule) {
-        var state = this.getStateFor(player);
+        var saveData = this.getSaveData(player);
+        var state = saveData.getFor(player.getUUID());
         var data = ResearchDataManager.get().data();
         completeStage(player, state, data, rule);
         advanceStages(player, state, rule.nodeId(), data);
-        this.saveData.setDirty();
+        saveData.setDirty();
     }
 
     /**
@@ -299,8 +306,9 @@ public class ResearchStateManager {
     }
 
     public void resetFor(ServerPlayer player) {
-        this.getStateFor(player).reset();
-        this.saveData.setDirty();
+        var saveData = this.getSaveData(player);
+        saveData.getFor(player.getUUID()).reset();
+        saveData.setDirty();
     }
 
     public void syncFor(ServerPlayer player) {
@@ -316,7 +324,7 @@ public class ResearchStateManager {
     }
 
     public void onDatapackSync(Player player) {
-        this.getSaveDataIfNecessary(player);
+        this.getSaveData(player);
     }
 
     /**
@@ -370,15 +378,27 @@ public class ResearchStateManager {
      * On the server, loads the save data from the overworld data storage if needed. On the client, creates empty save
      * data and requests a sync from the server, which is the only path that makes the client's state available.
      */
-    private void getSaveDataIfNecessary(Player player) {
-        if (this.saveData == null) {
-            if (player instanceof ServerPlayer serverPlayer) {
-                this.saveData = serverPlayer.level().getServer().overworld().getDataStorage().computeIfAbsent(ResearchStatesSaveData.TYPE);
-            } else {
-                this.saveData = new ResearchStatesSaveData();
+    private ResearchStatesSaveData getSaveData(Player player) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            var server = serverPlayer.level() != null ? serverPlayer.level().getServer() : null;
+            if (server != null) {
+                var overworld = server.overworld();
+                if (overworld != null) {
+                    var data = overworld.getDataStorage().computeIfAbsent(ResearchStatesSaveData.TYPE);
+                    this.saveData = data;
+                    return data;
+                }
+            }
+        }
+        var data = this.saveData;
+        if (data == null) {
+            data = new ResearchStatesSaveData();
+            this.saveData = data;
+            if (!(player instanceof ServerPlayer)) {
                 Services.NETWORK.sendToServer(RequestSyncResearchStateMessage.INSTANCE);
             }
         }
+        return data;
     }
 
     private static final class ToastCollection {
