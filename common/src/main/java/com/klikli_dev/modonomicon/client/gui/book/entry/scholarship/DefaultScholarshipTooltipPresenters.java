@@ -33,6 +33,7 @@ final class DefaultScholarshipTooltipPresenters {
     private static final Style RED_ITALIC = Style.EMPTY.withColor(ChatFormatting.RED).withItalic(true);
     private static final Style GREEN_ITALIC = Style.EMPTY.withColor(ChatFormatting.GREEN).withItalic(true);
     private static final Style DARK_AQUA_ITALIC = Style.EMPTY.withColor(ChatFormatting.DARK_AQUA).withItalic(true);
+    private static final Style DARK_GREEN_ITALIC = Style.EMPTY.withColor(ChatFormatting.DARK_GREEN).withItalic(true);
 
     private DefaultScholarshipTooltipPresenters() {
     }
@@ -171,11 +172,14 @@ final class DefaultScholarshipTooltipPresenters {
     }
 
     /**
-     * Shift-clicking requirements to grant them is not part of this branch, so there is no grant hint to show.
-     * The line type stays registered, so layouts are the same on every branch.
+     * How game masters can satisfy the requirement by shift-clicking it. Only for game masters, on unmet requirements with a grant.
      */
     private static void grantHint(GrantHintLine line, ScholarshipTooltipContext context, List<Component> out) {
-        //no grant rows on this branch
+        var row = context.row();
+        if (row.grant() == null || row.met() || !ScholarshipInteractions.canGrantFacts(context.player())) {
+            return;
+        }
+        out.add(Component.translatable(line.key().orElse(Gui.SCHOLARSHIP_GRANT_HINT)).withStyle(DARK_GREEN_ITALIC));
     }
 
     /**

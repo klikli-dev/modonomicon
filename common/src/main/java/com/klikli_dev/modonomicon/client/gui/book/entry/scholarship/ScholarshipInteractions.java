@@ -19,7 +19,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.sounds.SoundEvent;
@@ -89,17 +88,6 @@ public final class ScholarshipInteractions {
         };
         Services.NETWORK.sendToServer(message);
         playSound(SoundEvents.UI_BUTTON_CLICK.value());
-    }
-
-    /**
-     * The hint line of a requirement row that shift-clicking satisfies, only shown to players that may grant facts.
-     */
-    @Nullable
-    public static Component grantHint(ScholarshipRow row, @Nullable Player player) {
-        if (row.grant() == null || row.met() || !canGrantFacts(player)) {
-            return null;
-        }
-        return Component.translatable(Gui.SCHOLARSHIP_GRANT_HINT).withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GREEN).withItalic(true));
     }
 
     private static void performAction(ScholarshipRowAction.Perform info) {
