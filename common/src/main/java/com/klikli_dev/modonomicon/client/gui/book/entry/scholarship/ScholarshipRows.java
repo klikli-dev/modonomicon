@@ -101,7 +101,8 @@ public final class ScholarshipRows {
                 null,
                 hookRow != null ? hookRow.missing() : null,
                 firstAction(hookRows),
-                new ScholarshipRowGrant.Fact(factId)
+                new ScholarshipRowGrant.Fact(factId),
+                display.tooltip().orElse(null)
         );
         if (actionNode != null) {
             var action = display.action();
@@ -148,7 +149,8 @@ public final class ScholarshipRows {
                 new ScholarshipRow.Progress(shown, threshold),
                 null,
                 null,
-                new ScholarshipRowGrant.Value(valueId, threshold)
+                new ScholarshipRowGrant.Value(valueId, threshold),
+                display.tooltip().orElse(null)
         );
     }
 
@@ -226,7 +228,7 @@ public final class ScholarshipRows {
         boolean active = !done && !browsing;
         //a completed research keeps showing the steps of its last stage, all met, so the player sees what was done
         boolean finished = complete && !browsing;
-        var slot = new StageSlot(nodeId, node, shown, current, done, active, nodeId, true, finished);
+        var slot = new StageSlot(nodeId, node, shown, current, done, active, nodeId, true, finished, !(browsing || complete));
         var title = finished ? Component.translatable(Gui.SCHOLARSHIP_COMPLETE)
                 : stageTitle(node.stages().get(shown), !(browsing || complete));
         return stageBlock(slot, title, leading, context);
@@ -249,7 +251,7 @@ public final class ScholarshipRows {
                 && context.state().currentStageIndex(location.nodeId()) == index;
         //a stage is reached once it is completed or active, future stages offer no actions
         var actionNode = completed || current ? location.nodeId() : null;
-        var slot = new StageSlot(location.nodeId(), node, index, index, completed, current, actionNode, false, false);
+        var slot = new StageSlot(location.nodeId(), node, index, index, completed, current, actionNode, false, false, false);
         var stage = node.stages().get(index);
         return stageBlock(slot, stageTitle(stage, false), List.of(), context);
     }
@@ -263,9 +265,10 @@ public final class ScholarshipRows {
      * @param actionNode the node that actions of the stage act on, null if the stage offers no actions
      * @param navigable true if the stage line offers browsing between stages
      * @param complete the whole research is complete
+     * @param next the block shows the next stage of the research, so its stage title is prefixed with "Next"
      */
     private record StageSlot(Identifier nodeId, ResearchNodeDefinition node, int index, int lastBrowsable, boolean done, boolean active,
-                             @Nullable Identifier actionNode, boolean navigable, boolean complete) {
+                             @Nullable Identifier actionNode, boolean navigable, boolean complete, boolean next) {
     }
 
     /**
@@ -284,7 +287,7 @@ public final class ScholarshipRows {
                 : null;
         var description = stageDescription(stage);
         var line = new ScholarshipBlock.StageLine(slot.index(), slot.node().stages().size(), slot.lastBrowsable(), slot.navigable(),
-                stageTitle(stage, false), description, manual);
+                stageTitle(stage, false), description, manual, slot.next());
         return new ScholarshipBlock(title, rows, slot.complete(), description, line);
     }
 
@@ -347,7 +350,8 @@ public final class ScholarshipRows {
                 null,
                 null,
                 null,
-                null
+                null,
+                display.tooltip().orElse(null)
         ));
     }
 

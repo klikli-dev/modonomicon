@@ -13,6 +13,7 @@ import com.klikli_dev.modonomicon.client.ClientTicks;
 import com.klikli_dev.modonomicon.client.ModonomiconKeys;
 import com.klikli_dev.modonomicon.client.render.MultiblockPreviewRenderer;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipCostPresenterRegistry;
+import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipTooltipPresenterRegistry;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipEffectPresenterRegistry;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipTriggerPresenterRegistry;
 import com.klikli_dev.modonomicon.client.render.page.PageRendererRegistry;
@@ -264,6 +265,7 @@ public class ModonomiconForge {
             ScholarshipTriggerPresenterRegistry.registerDefaults();
             ScholarshipEffectPresenterRegistry.registerDefaults();
             ScholarshipCostPresenterRegistry.registerDefaults();
+            ScholarshipTooltipPresenterRegistry.registerDefaults();
 
             TickEvent.ClientTickEvent.Post.BUS.addListener((TickEvent.ClientTickEvent.Post e) -> {
                 ClientTicks.endClientTick(Minecraft.getInstance());

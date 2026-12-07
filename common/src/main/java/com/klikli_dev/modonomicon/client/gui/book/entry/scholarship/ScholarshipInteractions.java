@@ -19,7 +19,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.sounds.SoundEvent;
@@ -91,17 +90,6 @@ public final class ScholarshipInteractions {
         playSound(SoundEvents.UI_BUTTON_CLICK.value());
     }
 
-    /**
-     * The hint line of a requirement row that shift-clicking satisfies, only shown to players that may grant facts.
-     */
-    @Nullable
-    public static Component grantHint(ScholarshipRow row, @Nullable Player player) {
-        if (row.grant() == null || row.met() || !canGrantFacts(player)) {
-            return null;
-        }
-        return Component.translatable(Gui.SCHOLARSHIP_GRANT_HINT).withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GREEN).withItalic(true));
-    }
-
     private static void performAction(ScholarshipRowAction.Perform info) {
         var player = player();
         if (player == null) {
@@ -114,31 +102,6 @@ public final class ScholarshipInteractions {
         }
         Services.NETWORK.sendToServer(new PerformResearchActionMessage(info.nodeId(), info.factId()));
         playSound(SoundEvents.UI_BUTTON_CLICK.value());
-    }
-
-    /**
-     * Tooltip lines of an action row: what clicking does, the cost, and the reason it is unavailable, if any.
-     */
-    public static List<Component> actionTooltip(ScholarshipRow row, Player player) {
-        var lines = new ArrayList<Component>();
-        if (!(row.action() instanceof ScholarshipRowAction.Perform info)) {
-            return lines;
-        }
-        var action = info.action();
-        //once the fact is recorded there is nothing left to record, a repeatable action only offers what it does again
-        if (action.grantsFact() && !row.met()) {
-            lines.add(Component.translatable(Gui.SCHOLARSHIP_ACTION_PERFORM_TITLED, row.title()).copy().withStyle(ChatFormatting.DARK_AQUA));
-        }
-        var actionContext = new ScholarshipActionContext(action, row.title(), row.met());
-        for (var effect : action.effects()) {
-            lines.add(ScholarshipEffectPresenterRegistry.get(effect.type().id()).line(effect, actionContext).copy().withStyle(ChatFormatting.DARK_AQUA));
-        }
-        lines.addAll(costLines(action.cost(), player));
-        var reason = unavailableReason(action, player);
-        if (reason != null) {
-            lines.add(reason.copy().withStyle(ChatFormatting.GRAY));
-        }
-        return lines;
     }
 
     /**
@@ -160,11 +123,18 @@ public final class ScholarshipInteractions {
      * Empty for free costs.
      */
     public static List<Component> costLines(ResearchCost cost, Player player) {
+        return costLines(cost, player, Gui.SCHOLARSHIP_COSTS);
+    }
+
+    /**
+     * Like {@link #costLines(ResearchCost, Player)}, with the given translation key for the header, e.g. for a costs tooltip line with a custom header.
+     */
+    public static List<Component> costLines(ResearchCost cost, Player player, String headerKey) {
         var lines = new ArrayList<Component>();
         if (cost.isEmpty()) {
             return lines;
         }
-        lines.add(Component.translatable(Gui.SCHOLARSHIP_COSTS).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable(headerKey).withStyle(ChatFormatting.GRAY));
         var missing = cost.missing(player);
         for (var entry : cost.entries()) {
             boolean unpayable = missing.stream().anyMatch(candidate -> candidate == entry);

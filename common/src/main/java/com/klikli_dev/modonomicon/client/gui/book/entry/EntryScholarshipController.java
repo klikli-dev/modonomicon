@@ -255,7 +255,7 @@ public class EntryScholarshipController {
      */
     public void renderBlock(GuiGraphicsExtractor guiGraphics, ScholarshipBlock block, int x, int top, int width,
                             int mouseX, int mouseY, boolean interactive) {
-        this.renderer.render(guiGraphics, this.screen.getContentFont(), this.screen.getBook().theme().content(), block,
+        this.renderer.render(guiGraphics, this.screen.getContentFont(), this.screen.getBook().theme().content(), block, this.screen.getBook().getDefaultScholarshipTooltip(),
                 x, top, width, mouseX, mouseY, interactive, this.screen::setTooltip);
     }
 

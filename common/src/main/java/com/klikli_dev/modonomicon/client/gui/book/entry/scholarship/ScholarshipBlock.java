@@ -57,8 +57,10 @@ public record ScholarshipBlock(Component title, List<ScholarshipRow> rows, boole
      * @param title         title of the shown stage, shown in the tooltip of the stage line
      * @param description   optional description of the shown stage, shown in the tooltip of the stage line
      * @param manual        set if the shown stage is completed by hand, null for automatic stages and browsed stages
+     * @param next          true if the block shows the next stage of the research, so the title is prefixed with "Next"
      */
-    public record StageLine(int index, int total, int lastBrowsable, boolean navigable, Component title, @Nullable Component description, @Nullable ManualStage manual) {
+    public record StageLine(int index, int total, int lastBrowsable, boolean navigable, Component title, @Nullable Component description, @Nullable ManualStage manual,
+                            boolean next) {
     }
 
     /**

@@ -23,5 +23,6 @@ public final class RegistryBootstrap {
         TriggerTypeRegistry.bootstrap();
         ResearchEffectTypeRegistry.bootstrap();
         ResearchCostTypeRegistry.bootstrap();
+        ScholarshipTooltipLineTypeRegistry.bootstrap();
     }
 }

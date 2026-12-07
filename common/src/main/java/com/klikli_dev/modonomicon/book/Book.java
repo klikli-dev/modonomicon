@@ -16,6 +16,7 @@ import com.klikli_dev.modonomicon.client.gui.book.markdown.BookTextRenderer;
 import com.klikli_dev.modonomicon.client.gui.book.theme.BookThemeData;
 import com.klikli_dev.modonomicon.client.gui.book.theme.BookTheme;
 import com.klikli_dev.modonomicon.registry.ThemeRegistry;
+import com.klikli_dev.modonomicon.research.tooltip.ScholarshipTooltip;
 import com.klikli_dev.modonomicon.util.BookGsonHelper;
 import com.klikli_dev.modonomicon.util.Codecs;
 import com.mojang.serialization.JsonOps;
@@ -86,6 +87,13 @@ public class Book {
      */
     protected ScholarshipDisplay defaultScholarshipDisplay = ScholarshipDisplay.FIRST_PAGE;
 
+    /**
+     * The layout of the requirement tooltips of this book, unless a research display overrides it.
+     * If null, the built-in layout applies.
+     */
+    @Nullable
+    protected ScholarshipTooltip defaultScholarshipTooltip;
+
     protected Identifier leafletEntry;
 
     protected PageDisplayMode pageDisplayMode = PageDisplayMode.DOUBLE_PAGE;
@@ -130,7 +138,8 @@ public class Book {
                 PageDisplayMode pageDisplayMode, boolean allowOpenBooksWithInvalidLinks, boolean showRecentlyUnlocked,
                 boolean defaultAutoScale, boolean defaultAllowPageSplit,
                 BookThemeData themeData, @Nullable ItemStackTemplate associatedItemBadge,
-                @Nullable BookLockedCategoryDisplay lockedCategoryDisplay, ScholarshipDisplay defaultScholarshipDisplay) {
+                @Nullable BookLockedCategoryDisplay lockedCategoryDisplay, ScholarshipDisplay defaultScholarshipDisplay,
+                @Nullable ScholarshipTooltip defaultScholarshipTooltip) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -160,6 +169,7 @@ public class Book {
         this.associatedItemBadge = associatedItemBadge;
         this.lockedCategoryDisplay = lockedCategoryDisplay;
         this.defaultScholarshipDisplay = defaultScholarshipDisplay;
+        this.defaultScholarshipTooltip = defaultScholarshipTooltip;
     }
 
     public static Book fromJson(Identifier id, JsonObject json, HolderLookup.Provider provider) {
@@ -205,6 +215,12 @@ public class Book {
             defaultScholarshipDisplay = ScholarshipDisplay.byName(GsonHelper.getAsString(json, "default_scholarship_display"));
         }
 
+        ScholarshipTooltip defaultScholarshipTooltip = null;
+        if (json.has("default_scholarship_tooltip")) {
+            defaultScholarshipTooltip = ScholarshipTooltip.CODEC.parse(JsonOps.INSTANCE, json.get("default_scholarship_tooltip"))
+                    .getOrThrow(error -> new IllegalArgumentException("Failed to decode default_scholarship_tooltip for book " + id + ": " + error));
+        }
+
         ItemStackTemplate associatedItemBadge = null;
         if (json.has("associated_item_badge")) {
             associatedItemBadge = ItemStackTemplate.CODEC.parse(provider.createSerializationContext(JsonOps.INSTANCE), json.get("associated_item_badge"))
@@ -212,7 +228,7 @@ public class Book {
         }
 
         return new Book(id, name, description, tooltip, model, displayMode, generateBookItem, customBookItem, creativeTab, font,
-                turnPageSound, leafletEntry, pageDisplayMode, allowOpenBooksWithInvalidLinks, showRecentlyUnlocked, defaultAutoScale, defaultAllowPageSplit, themeData, associatedItemBadge, lockedCategoryDisplay, defaultScholarshipDisplay);
+                turnPageSound, leafletEntry, pageDisplayMode, allowOpenBooksWithInvalidLinks, showRecentlyUnlocked, defaultAutoScale, defaultAllowPageSplit, themeData, associatedItemBadge, lockedCategoryDisplay, defaultScholarshipDisplay, defaultScholarshipTooltip);
     }
 
 
@@ -247,8 +263,9 @@ public class Book {
         var hasLockedCategoryDisplay = buffer.readBoolean();
         var lockedCategoryDisplay = hasLockedCategoryDisplay ? BookLockedCategoryDisplay.byId(buffer.readByte()) : null;
         var defaultScholarshipDisplay = buffer.readEnum(ScholarshipDisplay.class);
+        var defaultScholarshipTooltip = ByteBufCodecs.optional(ScholarshipTooltip.STREAM_CODEC).decode(buffer).orElse(null);
         var book = new Book(id, name, description, tooltip, model, displayMode, generateBookItem, customBookItem, creativeTab, font,
-                turnPageSound, leafletEntry, pageDisplayMode, allowOpenBooksWithInvalidLinks, showRecentlyUnlocked, defaultAutoScale, defaultAllowPageSplit, themeData, associatedItemBadge, lockedCategoryDisplay, defaultScholarshipDisplay);
+                turnPageSound, leafletEntry, pageDisplayMode, allowOpenBooksWithInvalidLinks, showRecentlyUnlocked, defaultAutoScale, defaultAllowPageSplit, themeData, associatedItemBadge, lockedCategoryDisplay, defaultScholarshipDisplay, defaultScholarshipTooltip);
 
         book.textMacros().putAll(textMacros);
 
@@ -347,6 +364,7 @@ public class Book {
             buffer.writeByte(this.lockedCategoryDisplay.ordinal());
         }
         buffer.writeEnum(this.defaultScholarshipDisplay);
+        ByteBufCodecs.optional(ScholarshipTooltip.STREAM_CODEC).encode(buffer, Optional.ofNullable(this.defaultScholarshipTooltip));
     }
 
     public Identifier getTurnPageSound() {
@@ -497,6 +515,14 @@ public class Book {
 
     public ScholarshipDisplay getDefaultScholarshipDisplay() {
         return this.defaultScholarshipDisplay;
+    }
+
+    /**
+     * The layout of the requirement tooltips of this book, or null for the built-in layout.
+     */
+    @Nullable
+    public ScholarshipTooltip getDefaultScholarshipTooltip() {
+        return this.defaultScholarshipTooltip;
     }
 
     /**

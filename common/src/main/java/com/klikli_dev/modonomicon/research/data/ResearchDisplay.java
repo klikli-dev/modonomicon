@@ -8,6 +8,7 @@ package com.klikli_dev.modonomicon.research.data;
 
 import com.klikli_dev.modonomicon.book.BookIcon;
 import com.klikli_dev.modonomicon.research.action.ResearchAction;
+import com.klikli_dev.modonomicon.research.tooltip.ScholarshipTooltip;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -29,35 +30,44 @@ import java.util.Optional;
  * @param description optional description, shown below the title
  * @param group optional requirement group the element is grouped into
  * @param action optional action a player can perform to satisfy a fact, only used on facts
+ * @param tooltip optional layout of the requirement tooltip, overrides the layout of the book, see {@link ScholarshipTooltip}
  */
 public record ResearchDisplay(
         Optional<BookIcon> icon,
         Optional<Component> title,
         Optional<Component> description,
         Optional<Identifier> group,
-        Optional<ResearchAction> action
+        Optional<ResearchAction> action,
+        Optional<ScholarshipTooltip> tooltip
 ) {
-    public static final ResearchDisplay EMPTY = new ResearchDisplay(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
+    public static final ResearchDisplay EMPTY = new ResearchDisplay(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
 
     /**
      * Creates display data from an optional icon and optional text components. Null leaves the part unset.
      */
     public static ResearchDisplay of(@Nullable BookIcon icon, @Nullable Component title, @Nullable Component description) {
-        return new ResearchDisplay(Optional.ofNullable(icon), Optional.ofNullable(title), Optional.ofNullable(description), Optional.empty(), Optional.empty());
+        return new ResearchDisplay(Optional.ofNullable(icon), Optional.ofNullable(title), Optional.ofNullable(description), Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
      * Returns a copy of this display that is grouped into the given group.
      */
     public ResearchDisplay withGroup(@Nullable Identifier group) {
-        return new ResearchDisplay(this.icon, this.title, this.description, Optional.ofNullable(group), this.action);
+        return new ResearchDisplay(this.icon, this.title, this.description, Optional.ofNullable(group), this.action, this.tooltip);
     }
 
     /**
      * Returns a copy of this display that offers the given action on a fact.
      */
     public ResearchDisplay withAction(@Nullable ResearchAction action) {
-        return new ResearchDisplay(this.icon, this.title, this.description, this.group, Optional.ofNullable(action));
+        return new ResearchDisplay(this.icon, this.title, this.description, this.group, Optional.ofNullable(action), this.tooltip);
+    }
+
+    /**
+     * Returns a copy of this display that overrides the requirement tooltip layout of the element.
+     */
+    public ResearchDisplay withTooltip(@Nullable ScholarshipTooltip tooltip) {
+        return new ResearchDisplay(this.icon, this.title, this.description, this.group, this.action, Optional.ofNullable(tooltip));
     }
 
     public static final Codec<ResearchDisplay> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -65,7 +75,8 @@ public record ResearchDisplay(
             ComponentSerialization.CODEC.optionalFieldOf("title").forGetter(ResearchDisplay::title),
             ComponentSerialization.CODEC.optionalFieldOf("description").forGetter(ResearchDisplay::description),
             Identifier.CODEC.optionalFieldOf("group").forGetter(ResearchDisplay::group),
-            ResearchAction.CODEC.optionalFieldOf("action").forGetter(ResearchDisplay::action)
+            ResearchAction.CODEC.optionalFieldOf("action").forGetter(ResearchDisplay::action),
+            ScholarshipTooltip.CODEC.optionalFieldOf("tooltip").forGetter(ResearchDisplay::tooltip)
     ).apply(instance, ResearchDisplay::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ResearchDisplay> STREAM_CODEC =
@@ -80,6 +91,8 @@ public record ResearchDisplay(
                     ResearchDisplay::group,
                     ByteBufCodecs.optional(ResearchAction.STREAM_CODEC),
                     ResearchDisplay::action,
+                    ByteBufCodecs.optional(ScholarshipTooltip.STREAM_CODEC),
+                    ResearchDisplay::tooltip,
                     ResearchDisplay::new
             );
 }
