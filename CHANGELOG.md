@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.1.2-2.25.0] - 2026-12-07
+### :sparkles: New Features
+- [`ec6814b`](https://github.com/klikli-dev/modonomicon/commit/ec6814b02f190aa1e17f00f9ea1ff17c78dd4035) - **scholarship**: data-driven tooltip layouts with mod-supplied texts *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.1.2-2.24.1] - 2026-12-06
 ### :bug: Bug Fixes
 - [`13ca667`](https://github.com/klikli-dev/modonomicon/commit/13ca667bd63c6afd0a00e9c0d0055caaa4cb63d7) - harden book and research saveData lookup against races and stale client state *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2545,3 +2550,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.1.2-2.23.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.23.0...release/v26.1.2-2.23.1
 [release/v26.1.2-2.24.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.23.1...release/v26.1.2-2.24.0
 [release/v26.1.2-2.24.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.24.0...release/v26.1.2-2.24.1
+[release/v26.1.2-2.25.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.24.1...release/v26.1.2-2.25.0
