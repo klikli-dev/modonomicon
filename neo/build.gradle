@@ -79,6 +79,9 @@ dependencies {
     //REI
     compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
     localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
+    //REI pins an older architectury whose mixins do not apply to 26.3 (the dev run fails with an injection error),
+    //so the runtime is pinned to the same architectury version as the rest of the project.
+    localRuntime "dev.architectury:architectury-neoforge:${architectury_version}"
 
 //    implementation "vazkii.patchouli:Patchouli:${minecraft_version}-${patchouli_version}-FORGE"
 
