@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.3-2.26.0] - 2026-12-07
+### :sparkles: New Features
+- [`859adc6`](https://github.com/klikli-dev/modonomicon/commit/859adc69327a01296eb2eae83be6ea2f6f8099a3) - **research**: let game masters shift-click requirements to grant their fact *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`dd12d22`](https://github.com/klikli-dev/modonomicon/commit/dd12d220df7d6f6d57e15ef1edd3f0718ff0ec1b) - **research**: explain that consult-a-source requirements are fulfilled by opening the entry *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+### :bug: Bug Fixes
+- [`505bb8e`](https://github.com/klikli-dev/modonomicon/commit/505bb8e75ec6af289d15bba228116bd2dfe8629f) - **gui**: stop direct entry connections flickering while zooming *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`1f7c1ec`](https://github.com/klikli-dev/modonomicon/commit/1f7c1ec89daf640eb373ab1863f4406f5258f427) - **gui**: clicking side buttons outside the safety margin no longer closes the book *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`f0507c9`](https://github.com/klikli-dev/modonomicon/commit/f0507c99ff66d3ca5357022d1f48ceb6f928ef87) - **research**: shift-click satisfies consult-a-source requirements *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`da894d9`](https://github.com/klikli-dev/modonomicon/commit/da894d9307ce5e08b470c4fa9578946a1f39dcc8) - **research**: raise counter requirements directly on shift-click *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`9d5050a`](https://github.com/klikli-dev/modonomicon/commit/9d5050a6eb10a1f18b1fa46c6b751697cbb50108) - **scholarship**: render the grant hint line for game masters again *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+- [`f8dc18d`](https://github.com/klikli-dev/modonomicon/commit/f8dc18d1da8b8243a548228853647bb5cf56487d) - **build**: pin architectury to 22.1.7 for the NeoForge runtime *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.3-2.25.0] - 2026-12-07
 ### :sparkles: New Features
 - [`dae2104`](https://github.com/klikli-dev/modonomicon/commit/dae21041c19719333bc88601a3ea67090461f6ab) - **scholarship**: data-driven tooltip layouts with mod-supplied texts *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2588,3 +2602,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.3-2.24.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.23.2...release/v26.3-2.24.0
 [release/v26.3-2.24.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.24.0...release/v26.3-2.24.1
 [release/v26.3-2.25.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.24.1...release/v26.3-2.25.0
+[release/v26.3-2.26.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.25.0...release/v26.3-2.26.0
