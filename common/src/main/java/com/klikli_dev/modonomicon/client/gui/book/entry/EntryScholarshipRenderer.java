@@ -11,6 +11,9 @@ import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipB
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipRow;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipInteractions;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipRowAction;
+import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipTooltipContext;
+import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipTooltipPresenterRegistry;
+import com.klikli_dev.modonomicon.research.tooltip.ScholarshipTooltip;
 import com.klikli_dev.modonomicon.client.gui.book.theme.BookContentTheme;
 import com.klikli_dev.modonomicon.client.gui.book.theme.GuiSprite;
 import com.klikli_dev.modonomicon.research.data.ResearchGroupDefinition;
@@ -208,12 +211,13 @@ public final class EntryScholarshipRenderer {
     /**
      * Renders the block. Must be called with the book origin as translation, i.e. coordinates are book-relative.
      *
+     * @param bookTooltip the tooltip layout of the book, used by rows without a layout of their own, null for the built-in layout
      * @param mouseX      book-relative mouse x (or far off-screen to suppress hover)
      * @param mouseY      book-relative mouse y
      * @param interactive whether hovering shows tooltips
      */
     public void render(GuiGraphicsExtractor guiGraphics, Font font, BookContentTheme content, ScholarshipBlock block,
-                              int x, int top, int width, int mouseX, int mouseY, boolean interactive,
+                       @Nullable ScholarshipTooltip bookTooltip, int x, int top, int width, int mouseX, int mouseY, boolean interactive,
                               Consumer<List<Component>> tooltipSink) {
         if (block.isEmpty()) {
             return;
@@ -233,7 +237,7 @@ public final class EntryScholarshipRenderer {
                 tooltipSink.accept(List.of(Component.translatable(Gui.SCHOLARSHIP_COMPLETE)));
             }
         } else {
-            renderRows(guiGraphics, font, content, block, x, top, width, mouseX, mouseY, interactive, tooltipSink);
+            renderRows(guiGraphics, font, content, block, bookTooltip, x, top, width, mouseX, mouseY, interactive, tooltipSink);
         }
 
         if (block.stage() != null) {
@@ -482,6 +486,7 @@ public final class EntryScholarshipRenderer {
     }
 
     private static void renderRows(GuiGraphicsExtractor guiGraphics, Font font, BookContentTheme content, ScholarshipBlock block,
+                                   @Nullable ScholarshipTooltip bookTooltip,
                                    int x, int top, int width, int mouseX, int mouseY, boolean interactive,
                                    Consumer<List<Component>> tooltipSink) {
         var lines = lines(block, x, top, width);
@@ -510,12 +515,11 @@ public final class EntryScholarshipRenderer {
                 renderCount(guiGraphics, font, slot, String.valueOf(row.progress().target()));
             }
             if (interactive && slot.contains(mouseX, mouseY)) {
-                var tooltip = new ArrayList<>(row.tooltip(block.title()));
-                var player = ScholarshipInteractions.player();
-                if (row.action() != null && player != null) {
-                    tooltip.addAll(ScholarshipInteractions.actionTooltip(row, player));
-                }
-                tooltipSink.accept(tooltip);
+                var layout = ScholarshipTooltip.resolve(row.tooltip(), bookTooltip);
+                var stage = block.stage();
+                var context = new ScholarshipTooltipContext(row, ScholarshipInteractions.player(), block.title(),
+                        stage != null ? stage.title() : null, stage != null && stage.next());
+                tooltipSink.accept(ScholarshipTooltipPresenterRegistry.present(layout, context));
             }
         }
     }

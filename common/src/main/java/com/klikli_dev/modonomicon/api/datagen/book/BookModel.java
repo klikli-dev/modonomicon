@@ -9,10 +9,12 @@ package com.klikli_dev.modonomicon.api.datagen.book;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.klikli_dev.modonomicon.api.ModonomiconConstants.Data.Book;
+import com.klikli_dev.modonomicon.api.datagen.research.ScholarshipTooltipModel;
 import com.klikli_dev.modonomicon.book.BookDisplayMode;
 import com.klikli_dev.modonomicon.book.BookLockedCategoryDisplay;
 import com.klikli_dev.modonomicon.book.ScholarshipDisplay;
 import com.klikli_dev.modonomicon.book.PageDisplayMode;
+import com.klikli_dev.modonomicon.research.tooltip.ScholarshipTooltip;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
@@ -60,6 +62,12 @@ public class BookModel {
     @Nullable
     protected BookLockedCategoryDisplay lockedCategoryDisplay = null;
     protected ScholarshipDisplay defaultScholarshipDisplay = null;
+
+    /**
+     * The layout of the requirement tooltips of this book, unless a research display overrides it. If null, the built-in layout applies.
+     */
+    @Nullable
+    protected ScholarshipTooltipModel defaultScholarshipTooltip = null;
 
     /**
      * The creative tab to add the book to.
@@ -287,6 +295,12 @@ public class BookModel {
             json.addProperty("default_scholarship_display", this.defaultScholarshipDisplay.getSerializedName());
         }
 
+        if (this.defaultScholarshipTooltip != null) {
+            json.add("default_scholarship_tooltip", ScholarshipTooltip.CODEC
+                    .encodeStart(JsonOps.INSTANCE, this.defaultScholarshipTooltip.toScholarshipTooltip())
+                    .getOrThrow(JsonParseException::new));
+        }
+
         return json;
     }
 
@@ -361,6 +375,16 @@ public class BookModel {
      */
     public BookModel withDefaultScholarshipDisplay(@Nullable ScholarshipDisplay defaultScholarshipDisplay) {
         this.defaultScholarshipDisplay = defaultScholarshipDisplay;
+        return this;
+    }
+
+    /**
+     * Sets the layout of the requirement tooltips of this book: the lines are shown in the order the builder methods are called.
+     * A research display can override it, see {@code ResearchDisplayModel.withTooltip}.
+     * If never set, the built-in layout is used: title, action effects, costs and grant hint.
+     */
+    public BookModel withScholarshipTooltip(@Nullable ScholarshipTooltipModel scholarshipTooltip) {
+        this.defaultScholarshipTooltip = scholarshipTooltip;
         return this;
     }
 

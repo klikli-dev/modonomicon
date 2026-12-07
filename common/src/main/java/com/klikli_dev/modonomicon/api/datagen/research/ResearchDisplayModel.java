@@ -36,6 +36,8 @@ public class ResearchDisplayModel {
     private Identifier group;
     @Nullable
     private ResearchActionModel action;
+    @Nullable
+    private ScholarshipTooltipModel tooltip;
 
     private ResearchDisplayModel() {
     }
@@ -64,6 +66,7 @@ public class ResearchDisplayModel {
         copy.description = this.description;
         copy.group = this.group;
         copy.action = this.action;
+        copy.tooltip = this.tooltip;
         return copy;
     }
 
@@ -86,6 +89,9 @@ public class ResearchDisplayModel {
         }
         if (other.action != null) {
             this.action = other.action;
+        }
+        if (other.tooltip != null) {
+            this.tooltip = other.tooltip;
         }
         return this;
     }
@@ -160,11 +166,20 @@ public class ResearchDisplayModel {
     }
 
     /**
+     * Overrides the layout of the requirement tooltip for this element, instead of the layout of the book, see {@link ScholarshipTooltipModel}.
+     */
+    public ResearchDisplayModel withTooltip(@Nullable ScholarshipTooltipModel tooltip) {
+        this.tooltip = tooltip;
+        return this;
+    }
+
+    /**
      * Converts this model into the runtime display data. This is the only place where datagen display data is converted.
      */
     public ResearchDisplay toResearchDisplay() {
         return ResearchDisplay.of(this.icon != null ? this.icon.toBookIcon() : null, this.title, this.description)
                 .withGroup(this.group)
-                .withAction(this.action != null ? this.action.toResearchAction() : null);
+                .withAction(this.action != null ? this.action.toResearchAction() : null)
+                .withTooltip(this.tooltip != null ? this.tooltip.toScholarshipTooltip() : null);
     }
 }

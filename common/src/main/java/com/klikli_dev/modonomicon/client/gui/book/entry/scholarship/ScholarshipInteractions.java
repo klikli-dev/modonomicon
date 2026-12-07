@@ -82,31 +82,6 @@ public final class ScholarshipInteractions {
     }
 
     /**
-     * Tooltip lines of an action row: what clicking does, the cost, and the reason it is unavailable, if any.
-     */
-    public static List<Component> actionTooltip(ScholarshipRow row, Player player) {
-        var lines = new ArrayList<Component>();
-        if (!(row.action() instanceof ScholarshipRowAction.Perform info)) {
-            return lines;
-        }
-        var action = info.action();
-        //once the fact is recorded there is nothing left to record, a repeatable action only offers what it does again
-        if (action.grantsFact() && !row.met()) {
-            lines.add(Component.translatable(Gui.SCHOLARSHIP_ACTION_PERFORM_TITLED, row.title()).copy().withStyle(ChatFormatting.DARK_AQUA));
-        }
-        var actionContext = new ScholarshipActionContext(action, row.title(), row.met());
-        for (var effect : action.effects()) {
-            lines.add(ScholarshipEffectPresenterRegistry.get(effect.type().id()).line(effect, actionContext).copy().withStyle(ChatFormatting.DARK_AQUA));
-        }
-        lines.addAll(costLines(action.cost(), player));
-        var reason = unavailableReason(action, player);
-        if (reason != null) {
-            lines.add(reason.copy().withStyle(ChatFormatting.GRAY));
-        }
-        return lines;
-    }
-
-    /**
      * The reason the action cannot be performed right now, given by the first of its effects that reports one. Null if all look available.
      */
     @Nullable
@@ -125,11 +100,18 @@ public final class ScholarshipInteractions {
      * Empty for free costs.
      */
     public static List<Component> costLines(ResearchCost cost, Player player) {
+        return costLines(cost, player, Gui.SCHOLARSHIP_COSTS);
+    }
+
+    /**
+     * Like {@link #costLines(ResearchCost, Player)}, with the given translation key for the header, e.g. for a costs tooltip line with a custom header.
+     */
+    public static List<Component> costLines(ResearchCost cost, Player player, String headerKey) {
         var lines = new ArrayList<Component>();
         if (cost.isEmpty()) {
             return lines;
         }
-        lines.add(Component.translatable(Gui.SCHOLARSHIP_COSTS).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable(headerKey).withStyle(ChatFormatting.GRAY));
         var missing = cost.missing(player);
         for (var entry : cost.entries()) {
             boolean unpayable = missing.stream().anyMatch(candidate -> candidate == entry);

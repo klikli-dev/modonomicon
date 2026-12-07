@@ -7,9 +7,11 @@
 package com.klikli_dev.modonomicon.datagen.book;
 
 import com.klikli_dev.modonomicon.Modonomicon;
+import com.klikli_dev.modonomicon.api.ModonomiconConstants.I18n.Gui;
 import com.klikli_dev.modonomicon.api.datagen.SingleBookSubProvider;
 import com.klikli_dev.modonomicon.api.datagen.book.BookCommandModel;
 import com.klikli_dev.modonomicon.api.datagen.book.BookModel;
+import com.klikli_dev.modonomicon.api.datagen.research.ScholarshipTooltipModel;
 import com.klikli_dev.modonomicon.datagen.book.demo.FeaturesCategory;
 import com.klikli_dev.modonomicon.datagen.book.demo.FormattingCategory;
 import com.klikli_dev.modonomicon.datagen.book.demo.IndexModeCategory;
@@ -47,7 +49,18 @@ public class DemoBook extends SingleBookSubProvider {
                 .withCommand(commandEntryCommand)
                 .withCommand(commandEntryLinkCommand)
                 .withAllowOpenBooksWithInvalidLinks(true)
-                .withGenerateEntryHierarchyResearch(true);
+                .withGenerateEntryHierarchyResearch(true)
+                .withScholarshipTooltip(ScholarshipTooltipModel.create()
+                        .title()
+                        .group()
+                        .description()
+                        .stage()
+                        .status(null, Gui.SCHOLARSHIP_MET)
+                        .hint()
+                        .actionPerform()
+                        .actionEffects()
+                        .costs()
+                        .grantHint());
     }
 
     @Override

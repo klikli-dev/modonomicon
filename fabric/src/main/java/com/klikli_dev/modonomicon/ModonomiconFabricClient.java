@@ -14,6 +14,7 @@ import com.klikli_dev.modonomicon.client.gui.book.associated.AssociatedHoverTrac
 import com.klikli_dev.modonomicon.client.gui.book.associated.AssociatedTooltipHelper;
 import com.klikli_dev.modonomicon.client.render.MultiblockPreviewRenderer;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipCostPresenterRegistry;
+import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipTooltipPresenterRegistry;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipEffectPresenterRegistry;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipTriggerPresenterRegistry;
 import com.klikli_dev.modonomicon.client.render.page.PageRendererRegistry;
@@ -57,6 +58,7 @@ public class ModonomiconFabricClient implements ClientModInitializer {
         ScholarshipTriggerPresenterRegistry.registerDefaults();
         ScholarshipEffectPresenterRegistry.registerDefaults();
         ScholarshipCostPresenterRegistry.registerDefaults();
+        ScholarshipTooltipPresenterRegistry.registerDefaults();
 
         //build books and render markdown when client receives recipes
         //done in MixinClientPacketListener, because we have no event in Fabric

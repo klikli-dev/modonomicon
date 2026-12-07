@@ -60,6 +60,13 @@ public final class GameTestCatalog {
             new Group("research_condition", List.of(
                     new GameTest("multi_stage_node_needs_all_stages", ResearchConditionGameTests::multiStageNodeNeedsAllStages)
             )),
+            new Group("scholarship_tooltip", List.of(
+                    new GameTest("layout_survives_json_round_trip", ScholarshipTooltipGameTests::layoutSurvivesJsonRoundTrip),
+                    new GameTest("layout_survives_network_round_trip", ScholarshipTooltipGameTests::layoutSurvivesNetworkRoundTrip),
+                    new GameTest("resolve_prefers_display_then_book_then_default", ScholarshipTooltipGameTests::resolvePrefersDisplayThenBookThenDefault),
+                    new GameTest("default_layout_is_title_effects_costs_grant_hint", ScholarshipTooltipGameTests::defaultLayoutIsTitleEffectsCostsGrantHint),
+                    new GameTest("builder_keeps_call_order", ScholarshipTooltipGameTests::builderKeepsCallOrder)
+            )),
             new Group("research_demo", List.of(
                     new GameTest("taking_note_grants_fact_and_stays_repeatable", ResearchDemoGameTests::takingNoteGrantsFactAndStaysRepeatable),
                     new GameTest("transcription_needs_make_and_study", ResearchDemoGameTests::transcriptionNeedsMakeAndStudy)

@@ -14,6 +14,7 @@ import com.klikli_dev.modonomicon.client.ClientTicks;
 import com.klikli_dev.modonomicon.client.ModonomiconKeys;
 import com.klikli_dev.modonomicon.client.render.MultiblockPreviewRenderer;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipCostPresenterRegistry;
+import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipTooltipPresenterRegistry;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipEffectPresenterRegistry;
 import com.klikli_dev.modonomicon.client.gui.book.entry.scholarship.ScholarshipTriggerPresenterRegistry;
 import com.klikli_dev.modonomicon.client.render.page.PageRendererRegistry;
@@ -251,6 +252,7 @@ public class ModonomiconNeo {
             ScholarshipTriggerPresenterRegistry.registerDefaults();
             ScholarshipEffectPresenterRegistry.registerDefaults();
             ScholarshipCostPresenterRegistry.registerDefaults();
+            ScholarshipTooltipPresenterRegistry.registerDefaults();
 
             NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
                 ClientTicks.endClientTick(Minecraft.getInstance());

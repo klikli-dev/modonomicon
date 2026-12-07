@@ -3,6 +3,39 @@
   "creative_tab": "modonomicon:modonomicon",
   "default_allow_page_split": false,
   "default_auto_scale": true,
+  "default_scholarship_tooltip": [
+    {
+      "type": "modonomicon:title"
+    },
+    {
+      "type": "modonomicon:group"
+    },
+    {
+      "type": "modonomicon:description"
+    },
+    {
+      "type": "modonomicon:stage"
+    },
+    {
+      "type": "modonomicon:status",
+      "met_key": "modonomicon.gui.scholarship.met"
+    },
+    {
+      "type": "modonomicon:hint"
+    },
+    {
+      "type": "modonomicon:action_perform"
+    },
+    {
+      "type": "modonomicon:action_effects"
+    },
+    {
+      "type": "modonomicon:costs"
+    },
+    {
+      "type": "modonomicon:grant_hint"
+    }
+  ],
   "description": "",
   "display_mode": "node",
   "font": "modonomicon:default",
