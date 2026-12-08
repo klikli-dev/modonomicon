@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.4-2.26.0] - 2026-12-08
+### :sparkles: New Features
+- [`5534e57`](https://github.com/klikli-dev/modonomicon/commit/5534e57a2fb82956e7cc974359757a3f3663b387) - update to Minecraft 26.4 *(PR [#444](https://github.com/klikli-dev/modonomicon/pull/444) by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.3-2.26.0] - 2026-12-07
 ### :sparkles: New Features
 - [`859adc6`](https://github.com/klikli-dev/modonomicon/commit/859adc69327a01296eb2eae83be6ea2f6f8099a3) - **research**: let game masters shift-click requirements to grant their fact *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2603,3 +2608,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.3-2.24.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.24.0...release/v26.3-2.24.1
 [release/v26.3-2.25.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.24.1...release/v26.3-2.25.0
 [release/v26.3-2.26.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.25.0...release/v26.3-2.26.0
+[release/v26.4-2.26.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-0.0.0...release/v26.4-2.26.0
