@@ -76,7 +76,7 @@ public class NeoRegistrationFactory implements RegistrationProvider.Factory {
 
                 @Override
                 public Holder<I> asHolder() {
-                    return (Holder<I>) Provider.this.registry.getRegistry().get().get(obj.keyOrNull()).get();
+                    return (Holder<I>) obj;
                 }
             };
             this.entries.add((RegistryObject<T>) ro);
