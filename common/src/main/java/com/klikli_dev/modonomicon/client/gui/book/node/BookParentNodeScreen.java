@@ -255,10 +255,14 @@ public class BookParentNodeScreen extends Screen implements BookParentScreen, Bo
         int pMouseX = guiGraphics.mouseX();
         int pMouseY = guiGraphics.mouseY();
         float pPartialTick = guiGraphics.partialTicks();
-        if (this.renderMouseXOverride != -1 && this.renderMouseYOverride != -1) {
+        boolean hasMouseOverride = this.renderMouseXOverride != -1 && this.renderMouseYOverride != -1;
+        if (hasMouseOverride) {
             pMouseX = this.renderMouseXOverride;
             pMouseY = this.renderMouseYOverride;
         }
+        GuiGraphicsExtractor buttonGraphics = hasMouseOverride
+                ? new GuiGraphicsExtractor(this.minecraft, guiGraphics.guiRenderState, pMouseX, pMouseY)
+                : guiGraphics;
 
         var currentCategoryScreen = this.getCurrentCategoryScreen();
 
@@ -274,7 +278,7 @@ public class BookParentNodeScreen extends Screen implements BookParentScreen, Bo
         //category and side buttons are drawn behind the frame, so the frame covers the part of them that extends under it
         for (var renderable : this.renderables) {
             if (isDrawnBehindFrame(renderable)) {
-                renderable.extractRenderState(guiGraphics);
+                renderable.extractRenderState(buttonGraphics);
             }
         }
 
@@ -294,8 +298,12 @@ public class BookParentNodeScreen extends Screen implements BookParentScreen, Bo
         //manually call the renderables like super does -> otherwise super renders the background again on top of our stuff
         for (var renderable : this.renderables) {
             if (!isDrawnBehindFrame(renderable)) {
-                renderable.extractRenderState(guiGraphics);
+                renderable.extractRenderState(buttonGraphics);
             }
+        }
+
+        if (hasMouseOverride) {
+            buttonGraphics.extractDeferredElements();
         }
 
         this.renderMouseXOverride = -1;
