@@ -39,7 +39,7 @@ import com.klikli_dev.modonomicon.registry.CommandRegistry;
 import com.klikli_dev.modonomicon.registry.CreativeModeTabRegistry;
 import com.klikli_dev.modonomicon.registry.RegistryBootstrap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
@@ -68,6 +68,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -223,6 +224,8 @@ public class ModonomiconNeo {
             });
             modEventBus.addListener((RegisterClientTooltipComponentFactoriesEvent e) ->
                     AssociatedItemTooltipHandler.onRegisterFactories(e));
+            modEventBus.addListener((RegisterEvent e) ->
+                    e.register(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, Modonomicon.loc("is_book_open"), () -> IsBookOpen.MAP_CODEC));
 
             //register client side reload listener that will reset the fallback font to handle locale changes on the fly
             modEventBus.addListener((AddClientReloadListenersEvent e) -> {
@@ -281,19 +284,9 @@ public class ModonomiconNeo {
                 MultiblockPreviewRenderer.extractRenderState(e.getRenderState());
             });
 
-            // Submit before vanilla executes its feature frame. Rendering a second frame during a render stage is invalid.
+            //Submit before vanilla executes its feature frame. Rendering a second frame during a render stage is invalid.
             NeoForge.EVENT_BUS.addListener((SubmitCustomGeometryEvent e) -> {
                 MultiblockPreviewRenderer.submitRenderFeatures(e.getLevelRenderState(), e.getSubmitNodeCollector());
-            });
-
-            //register item model properties
-            event.enqueueWork(() -> {
-                ConditionalItemModelProperties.ID_MAPPER.put(
-                        // The registry name
-                        Modonomicon.loc("is_book_open"),
-                        // The map codec
-                        IsBookOpen.MAP_CODEC
-                );
             });
         }
 
@@ -302,7 +295,7 @@ public class ModonomiconNeo {
         }
 
         public static void onRegisterGuiOverlays(RegisterGuiLayersEvent event) {
-            event.registerBelow(VanillaGuiLayers.BOSS_OVERLAY, Modonomicon.loc("multiblock_hud"), (guiGraphics, partialTicks) -> MultiblockPreviewRenderer.onRenderHUD(guiGraphics, partialTicks.getGameTimeDeltaPartialTick(true)));
+            event.registerBelow(VanillaGuiLayers.BOSS_OVERLAY, Modonomicon.loc("multiblock_hud"), guiGraphics -> MultiblockPreviewRenderer.onRenderHUD(guiGraphics, guiGraphics.partialTicks()));
         }
 
         public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
