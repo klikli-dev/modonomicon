@@ -7,6 +7,7 @@
 package com.klikli_dev.modonomicon.gui;
 
 import com.klikli_dev.modonomicon.platform.ClientServices;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.Font;
@@ -50,23 +51,28 @@ public class MultiLayerScreen extends Screen {
     }
 
     @Override
-    public final void extractRenderStateWithTooltipAndSubtitles(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public final void extractRenderStateWithTooltipAndSubtitles(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.pose().pushMatrix();
         for (int i = 0; i < this.guiLayers.size(); i++) {
             Screen layer = this.guiLayers.get(i);
             if (i == this.guiLayers.size() - 1) {
                 // This is the last layer, it gets actual mouse over
-                layer.extractRenderStateWithTooltipAndSubtitles(guiGraphics, mouseX, mouseY, partialTick);
+                layer.extractRenderStateWithTooltipAndSubtitles(guiGraphics);
             } else {
-                layer.extractRenderStateWithTooltipAndSubtitles(guiGraphics, Integer.MAX_VALUE, Integer.MAX_VALUE, partialTick);
+                guiGraphics.extractWithoutMouse(() -> layer.extractRenderStateWithTooltipAndSubtitles(guiGraphics));
             }
         }
         guiGraphics.pose().popMatrix();
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         //do nothing
+    }
+
+    @Override
+    public void update(DeltaTracker deltaTracker) {
+        this.guiLayers.forEach(layer -> layer.update(deltaTracker));
     }
 
     @Override
@@ -233,8 +239,8 @@ public class MultiLayerScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        this.guiLayers.peek().extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        this.guiLayers.peek().extractBackground(guiGraphics);
     }
 
     @Override

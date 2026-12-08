@@ -251,7 +251,10 @@ public class BookParentNodeScreen extends Screen implements BookParentScreen, Bo
 
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int pMouseX = guiGraphics.mouseX();
+        int pMouseY = guiGraphics.mouseY();
+        float pPartialTick = guiGraphics.partialTicks();
         if (this.renderMouseXOverride != -1 && this.renderMouseYOverride != -1) {
             pMouseX = this.renderMouseXOverride;
             pMouseY = this.renderMouseYOverride;
@@ -271,7 +274,7 @@ public class BookParentNodeScreen extends Screen implements BookParentScreen, Bo
         //category and side buttons are drawn behind the frame, so the frame covers the part of them that extends under it
         for (var renderable : this.renderables) {
             if (isDrawnBehindFrame(renderable)) {
-                renderable.extractRenderState(guiGraphics, pMouseX, pMouseY, pPartialTick);
+                renderable.extractRenderState(guiGraphics);
             }
         }
 
@@ -291,7 +294,7 @@ public class BookParentNodeScreen extends Screen implements BookParentScreen, Bo
         //manually call the renderables like super does -> otherwise super renders the background again on top of our stuff
         for (var renderable : this.renderables) {
             if (!isDrawnBehindFrame(renderable)) {
-                renderable.extractRenderState(guiGraphics, pMouseX, pMouseY, pPartialTick);
+                renderable.extractRenderState(guiGraphics);
             }
         }
 

@@ -13,8 +13,8 @@ import com.klikli_dev.modonomicon.platform.ClientServices;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.resources.metadata.gui.GuiSpriteScaling;
 import net.minecraft.network.chat.Component;
@@ -191,7 +191,7 @@ public interface ContentRenderingScreen extends BookTextInteraction.HoverContext
                 int tileRenderWidth = Math.min(tileWidth, width - tiledX);
                 for (int tiledY = 0; tiledY < scaledAmount; tiledY += tileHeight) {
                     int tileRenderHeight = Math.min(tileHeight, scaledAmount - tiledY);
-                    guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite,
+                    guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite,
                             x + tiledX, renderY + tiledY, tileRenderWidth, tileRenderHeight, color);
                 }
             }

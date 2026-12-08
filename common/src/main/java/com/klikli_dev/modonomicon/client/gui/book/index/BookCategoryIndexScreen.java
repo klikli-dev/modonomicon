@@ -153,15 +153,17 @@ public class BookCategoryIndexScreen extends BookPaginatedListScreen<BookEntry> 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         //do not render background because we are on a gui stack and double blur would crash
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         if (BookGuiManager.get().openBookEntryScreen != null) //do not render self while an entry screen is open to avoid double render effects
             return;
 
+        int pMouseX = guiGraphics.mouseX();
+        int pMouseY = guiGraphics.mouseY();
         this.resetTooltip();
 
         guiGraphics.pose().pushMatrix();
@@ -200,7 +202,7 @@ public class BookCategoryIndexScreen extends BookPaginatedListScreen<BookEntry> 
         //do not translate super (= widget rendering) -> otherwise our buttons are messed up
         //manually call the renderables like super does -> otherwise super renders the background again on top of our stuff
         for (var renderable : this.renderables) {
-            renderable.extractRenderState(guiGraphics, pMouseX, pMouseY, pPartialTick);
+            renderable.extractRenderState(guiGraphics);
         }
 
         //hover tooltips for links in the category description, if any

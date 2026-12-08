@@ -117,12 +117,14 @@ public class BookBookmarksScreen extends BookPaginatedListScreen<BookAddress> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         //do not render background because we are on a gui stack and double blur would crash
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int pMouseX = guiGraphics.mouseX();
+        int pMouseY = guiGraphics.mouseY();
         this.resetTooltip();
 
         guiGraphics.pose().pushMatrix();
@@ -158,7 +160,7 @@ public class BookBookmarksScreen extends BookPaginatedListScreen<BookAddress> {
         //do not translate super (= widget rendering) -> otherwise our buttons are messed up
         //manually call the renderables like super does -> otherwise super renders the background again on top of our stuff
         for (var renderable : this.renderables) {
-            renderable.extractRenderState(guiGraphics, pMouseX, pMouseY, pPartialTick);
+            renderable.extractRenderState(guiGraphics);
         }
 
         //hover tooltips for links in the info text, if any

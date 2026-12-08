@@ -13,8 +13,8 @@ import com.klikli_dev.modonomicon.client.gui.book.BookContentRenderer;
 import com.klikli_dev.modonomicon.client.gui.book.button.SmallArrowButton;
 import com.klikli_dev.modonomicon.client.gui.book.entry.BookEntryScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 
 import net.minecraft.network.chat.Style;
 import org.jetbrains.annotations.Nullable;
@@ -124,9 +124,9 @@ public class BookImagePageRenderer extends BookPageRenderer<BookImagePage> imple
         int renderH = imageBounds.height * 2;
 
         if (this.page.useLegacyRendering()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.page.getImages()[this.index], renderX, renderY, 0, 0, renderW, renderH, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.page.getImages()[this.index], renderX, renderY, 0, 0, renderW, renderH, 256, 256);
         } else {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.page.getImages()[this.index], renderX, renderY, 0, 0, renderW, renderH, renderW, renderH, renderW, renderH);
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.page.getImages()[this.index], renderX, renderY, 0, 0, renderW, renderH, renderW, renderH, renderW, renderH);
         }
 
         guiGraphics.pose().scale(2F, 2F);
@@ -141,7 +141,7 @@ public class BookImagePageRenderer extends BookPageRenderer<BookImagePage> imple
         int actualX = imageBounds.x;
         int actualY = imageBounds.y;
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.page.getImages()[this.index], actualX, actualY, 0, 0, imageBounds.width * 2, imageBounds.height * 2, imageBounds.width * 2, imageBounds.height * 2);
+        guiGraphics.blit(GuiPipeline.TEXTURED, this.page.getImages()[this.index], actualX, actualY, 0, 0, imageBounds.width * 2, imageBounds.height * 2, imageBounds.width * 2, imageBounds.height * 2);
     }
 
     @Nullable
