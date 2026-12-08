@@ -8,6 +8,7 @@ package com.klikli_dev.modonomicon.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.ArgumentBuilder;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 
@@ -16,7 +17,7 @@ public class ResearchCommand {
     public static ArgumentBuilder<CommandSourceStack, ?> register(CommandDispatcher<CommandSourceStack> dispatcher) {
         var resetCmd = new ResetResearchCommand();
         return Commands.literal("research")
-                .requires(Commands.hasPermission(Commands.LEVEL_MODERATORS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_MODERATORS))
                 .then(Commands.literal("reset")
                         .executes(resetCmd)
                         .then(Commands.literal("book")

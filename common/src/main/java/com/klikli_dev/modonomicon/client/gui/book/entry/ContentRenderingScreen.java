@@ -154,7 +154,7 @@ public interface ContentRenderingScreen extends BookTextInteraction.HoverContext
     }
 
     private static void drawFluid(GuiGraphicsExtractor guiGraphics, int width, int height, FluidHolder fluidHolder, int capacity, int x, int y) {
-        if (fluidHolder.isEmpty() || fluidHolder.getFluid().value().isSame(Fluids.EMPTY) || capacity <= 0) {
+        if (fluidHolder.isEmpty() || fluidHolder.getFluid().value() == Fluids.EMPTY || capacity <= 0) {
             return;
         }
 

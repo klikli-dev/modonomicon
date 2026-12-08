@@ -425,7 +425,7 @@ public class BookParentNodeScreen extends Screen implements BookParentScreen, Bo
         var displayable = this.getDisplayableCategories();
         this.categoryButtonCapacity = this.calculateCategoryButtonCapacity(buttonY, buttonHeight, buttonSpacing);
         this.categoriesOverflow = displayable.size() > this.categoryButtonCapacity;
-        this.categoryButtonRenderOffset = Mth.clamp(this.categoryButtonRenderOffset, 0, Math.max(0, displayable.size() - this.categoryButtonCapacity));
+        this.categoryButtonRenderOffset = Math.clamp(this.categoryButtonRenderOffset, 0, Math.max(0, displayable.size() - this.categoryButtonCapacity));
 
         int buttonCount = 0;
         for (int i = this.categoryButtonRenderOffset, size = displayable.size(); i < size; i++) {
@@ -468,7 +468,7 @@ public class BookParentNodeScreen extends Screen implements BookParentScreen, Bo
      */
     protected int calculateCategoryButtonCapacity(int buttonY, int buttonHeight, int buttonSpacing) {
         int fit = (this.getBottomScrollButtonY() - buttonY) / (buttonHeight + buttonSpacing);
-        return Mth.clamp(fit, 1, MAX_CATEGORY_BUTTONS);
+        return Math.clamp(fit, 1, MAX_CATEGORY_BUTTONS);
     }
 
     protected int getBottomScrollButtonY() {
@@ -480,7 +480,7 @@ public class BookParentNodeScreen extends Screen implements BookParentScreen, Bo
      */
     protected void scrollCategoryButtons(int delta) {
         int maxOffset = Math.max(0, this.getDisplayableCategories().size() - this.categoryButtonCapacity);
-        int offset = Mth.clamp(this.categoryButtonRenderOffset + delta, 0, maxOffset);
+        int offset = Math.clamp(this.categoryButtonRenderOffset + delta, 0, maxOffset);
         if (offset != this.categoryButtonRenderOffset) {
             this.categoryButtonRenderOffset = offset;
             this.rebuildWidgets();

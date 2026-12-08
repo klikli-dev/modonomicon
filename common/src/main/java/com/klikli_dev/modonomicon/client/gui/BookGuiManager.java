@@ -452,9 +452,12 @@ public class BookGuiManager {
      * This is necessary because setting the screen to null will cause MC to grab the mouse and set it to screen center.
      */
     public void keepMousePosition(Runnable run) {
-        var mousePos = Pair.of(Minecraft.getInstance().mouseHandler.xpos(), Minecraft.getInstance().mouseHandler.ypos());
+        var window = Minecraft.getInstance().getWindow();
+        var mouseHandler = Minecraft.getInstance().mouseHandler;
+        double mouseX = mouseHandler.getScaledXPos(window) * window.getScreenWidth() / window.getGuiScaledWidth();
+        double mouseY = mouseHandler.getScaledYPos(window) * window.getScreenHeight() / window.getGuiScaledHeight();
         run.run();
-        InputConstants.releaseMouse(Minecraft.getInstance().getWindow(), mousePos.getFirst(), mousePos.getSecond());
+        InputConstants.releaseMouse(window, mouseX, mouseY);
     }
 
     /**
