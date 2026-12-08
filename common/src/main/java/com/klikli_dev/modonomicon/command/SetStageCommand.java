@@ -9,12 +9,12 @@ package com.klikli_dev.modonomicon.command;
 import com.klikli_dev.modonomicon.research.ResearchServices;
 import com.klikli_dev.modonomicon.research.data.ResearchDataManager;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
@@ -24,19 +24,19 @@ public class SetStageCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> register(CommandDispatcher<CommandSourceStack> dispatcher) {
         return Commands.literal("stage")
-                .then(Commands.argument("player", StringArgumentType.word())
+                .then(Commands.argument("player", StringArgument.word())
                         .suggests(SuggestionProviders.serverOnly((server, ctx, b) -> SuggestionContext.suggest(server.getPlayerList().getPlayers().stream().map(p -> p.getName().getString()), b)))
-                        .then(Commands.argument("node", StringArgumentType.word())
+                        .then(Commands.argument("node", StringArgument.word())
                                 .suggests(ResearchSuggestions.SUGGEST_NODE)
-                                .then(Commands.argument("stageIndex", IntegerArgumentType.integer(0))
+                                .then(Commands.argument("stageIndex", IntegerArgument.integer(0))
                                         .executes(SetStageCommand::run))));
     }
 
     private static int run(CommandContext<CommandSourceStack> context) {
         var source = context.getSource();
-        var playerName = StringArgumentType.getString(context, "player");
-        var nodeId = Identifier.parse(StringArgumentType.getString(context, "node"));
-        var stageIndex = IntegerArgumentType.getInteger(context, "stageIndex");
+        var playerName = StringArgument.getString(context, "player");
+        var nodeId = Identifier.parse(StringArgument.getString(context, "node"));
+        var stageIndex = IntegerArgument.getInteger(context, "stageIndex");
 
         if (!ResearchDataManager.get().data().nodeIds().contains(nodeId)) {
             source.sendFailure(Component.translatable("modonomicon.command.error.unknown_node", nodeId.toString()));

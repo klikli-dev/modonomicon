@@ -14,7 +14,6 @@ import com.klikli_dev.modonomicon.data.BookDataManager;
 import com.klikli_dev.modonomicon.research.ResearchServices;
 import com.klikli_dev.modonomicon.research.data.ResearchDataManager;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -22,6 +21,7 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -36,14 +36,14 @@ public class SetValueCommand implements com.mojang.brigadier.Command<CommandSour
     public static ArgumentBuilder<CommandSourceStack, ?> register(CommandDispatcher<CommandSourceStack> dispatcher) {
         return Commands.argument("value_id", IdentifierArgument.id())
                 .suggests(ResearchSuggestions.SUGGEST_VALUE)
-                .then(Commands.argument("amount", IntegerArgumentType.integer(0))
+                .then(Commands.argument("amount", IntegerArgument.integer(0))
                         .executes(CMD));
     }
 
     @Override
     public int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         var valueId = IdentifierArgument.getId(context, "value_id");
-        var amount = IntegerArgumentType.getInteger(context, "amount");
+        var amount = IntegerArgument.getInteger(context, "amount");
 
         if (!ResearchDataManager.get().data().valueIds().contains(valueId)) {
             throw ERROR_UNKNOWN_VALUE.create(valueId);
