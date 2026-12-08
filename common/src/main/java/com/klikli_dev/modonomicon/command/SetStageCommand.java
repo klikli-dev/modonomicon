@@ -8,21 +8,25 @@ package com.klikli_dev.modonomicon.command;
 
 import com.klikli_dev.modonomicon.research.ResearchServices;
 import com.klikli_dev.modonomicon.research.data.ResearchDataManager;
+import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 public class SetStageCommand {
 
-    public static LiteralArgumentBuilder<CommandSourceStack> register(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> dispatcher) {
+    public static LiteralArgumentBuilder<CommandSourceStack> register(CommandDispatcher<CommandSourceStack> dispatcher) {
         return Commands.literal("stage")
-                .then(Commands.argument("player", com.mojang.brigadier.arguments.StringArgumentType.word())
-                        .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(ctx.getSource().getServer().getPlayerList().getPlayers().stream().map(p -> p.getName().getString()), b))
-                        .then(Commands.argument("node", com.mojang.brigadier.arguments.StringArgumentType.word())
+                .then(Commands.argument("player", StringArgumentType.word())
+                        .suggests(SuggestionProviders.serverOnly((server, ctx, b) -> SuggestionContext.suggest(server.getPlayerList().getPlayers().stream().map(p -> p.getName().getString()), b)))
+                        .then(Commands.argument("node", StringArgumentType.word())
                                 .suggests(ResearchSuggestions.SUGGEST_NODE)
                                 .then(Commands.argument("stageIndex", IntegerArgumentType.integer(0))
                                         .executes(SetStageCommand::run))));
@@ -30,8 +34,8 @@ public class SetStageCommand {
 
     private static int run(CommandContext<CommandSourceStack> context) {
         var source = context.getSource();
-        var playerName = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "player");
-        var nodeId = Identifier.parse(com.mojang.brigadier.arguments.StringArgumentType.getString(context, "node"));
+        var playerName = StringArgumentType.getString(context, "player");
+        var nodeId = Identifier.parse(StringArgumentType.getString(context, "node"));
         var stageIndex = IntegerArgumentType.getInteger(context, "stageIndex");
 
         if (!ResearchDataManager.get().data().nodeIds().contains(nodeId)) {
