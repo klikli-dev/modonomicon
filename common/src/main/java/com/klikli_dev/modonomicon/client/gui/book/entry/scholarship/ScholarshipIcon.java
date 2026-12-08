@@ -9,7 +9,7 @@ package com.klikli_dev.modonomicon.client.gui.book.entry.scholarship;
 import com.klikli_dev.modonomicon.book.BookIcon;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -58,7 +58,7 @@ public record ScholarshipIcon(@Nullable ItemStack stack, @Nullable BookIcon book
         if (this.badge != null) {
             var offset = ScholarshipIcons.BADGE_OFFSET;
             var size = ScholarshipIcons.BADGE_SIZE;
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.badge, x + offset, y + offset, 0, 0, size, size, size, size, size, size);
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.badge, x + offset, y + offset, 0, 0, size, size, size, size, size, size);
         }
     }
 }

@@ -14,8 +14,8 @@ accessible field net/minecraft/server/network/ServerCommonPacketListenerImpl con
 accessible class net/minecraft/client/resources/model/ModelManager$ReloadState
 #REMOVED in 26.3 (blaze3d pipeline moved to renderpearl, no longer used): accessible field com/mojang/blaze3d/pipeline/RenderPipeline$Builder definesBuilder Ljava/util/Optional;
 #REMOVED in 26.3 (method is private with no public replacement, no longer used): accessible method net/minecraft/client/gui/GuiGraphicsExtractor blitTiledSprite (Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IIIIIIIIIII)V
-accessible field net/minecraft/client/renderer/item/properties/conditional/ConditionalItemModelProperties ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-extendable method net/minecraft/client/gui/screens/Screen extractRenderStateWithTooltipAndSubtitles (Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
+#REMOVED in 26.4 (replaced by BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE): accessible field net/minecraft/client/renderer/item/properties/conditional/ConditionalItemModelProperties ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
+extendable method net/minecraft/client/gui/screens/Screen extractRenderStateWithTooltipAndSubtitles (Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V
 accessible field net/minecraft/client/gui/GuiGraphicsExtractor guiRenderState Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
 accessible field net/minecraft/client/gui/GuiGraphicsExtractor scissorStack Lnet/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack;
 accessible class net/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack

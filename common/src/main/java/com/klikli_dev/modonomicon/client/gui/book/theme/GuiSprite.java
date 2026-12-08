@@ -13,7 +13,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -126,15 +126,15 @@ public class GuiSprite {
     }
 
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int x, int y, int width, int height) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.sprite, x, y, width, height, this.tint);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.sprite, x, y, width, height, this.tint);
     }
 
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int x, int y, int tint) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.sprite, x, y, this.width(), this.height(), tint);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.sprite, x, y, this.width(), this.height(), tint);
     }
 
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int x, int y, int width, int height, int tint) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.sprite, x, y, width, height, tint);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.sprite, x, y, width, height, tint);
     }
 
     private void resolveSizeIfNeeded() {

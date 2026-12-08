@@ -24,17 +24,17 @@ public class BookCategoryIndexOnNodeScreen extends BookCategoryIndexScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
-        super.extractRenderState(guiGraphics, pMouseX, pMouseY, pPartialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
 
         if (BookGuiManager.get().openBookParentScreen instanceof BookParentNodeScreen parentScreen) {
-            parentScreen.renderMouseXOverride = pMouseX;
-            parentScreen.renderMouseYOverride = pMouseY;
+            parentScreen.renderMouseXOverride = guiGraphics.mouseX();
+            parentScreen.renderMouseYOverride = guiGraphics.mouseY();
         }
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         //we prevent the default background rendering because we still need to see the underlying parent node screen
     }
 

@@ -16,6 +16,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -26,7 +27,7 @@ public class ResetResearchCommand implements com.mojang.brigadier.Command<Comman
 
     public static ArgumentBuilder<CommandSourceStack, ?> register(CommandDispatcher<CommandSourceStack> dispatcher) {
         return Commands.literal("reset")
-                .requires(Commands.hasPermission(Commands.LEVEL_MODERATORS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_MODERATORS))
                 .executes(CMD);
     }
 

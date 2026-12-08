@@ -36,7 +36,7 @@ public class ShowRecentlyUnlockedButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         if (this.visible) {
             int xOffset = this.parent.getBook().theme().layout().searchButtonXOffset();
             boolean hovered = this.isHovered();

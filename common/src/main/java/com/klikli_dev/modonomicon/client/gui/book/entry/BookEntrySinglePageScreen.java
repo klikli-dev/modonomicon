@@ -19,7 +19,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 
 import net.minecraft.network.chat.Style;
 import org.jetbrains.annotations.Nullable;
@@ -143,7 +142,10 @@ public class BookEntrySinglePageScreen extends BookEntryScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int pMouseX = guiGraphics.mouseX();
+        int pMouseY = guiGraphics.mouseY();
+        float pPartialTick = guiGraphics.partialTicks();
         this.resetTooltip();
         this.scholarship.beginFrame();
 
@@ -163,7 +165,7 @@ public class BookEntrySinglePageScreen extends BookEntryScreen {
         //do not translate super (= widget rendering) -> otherwise our buttons are messed up
         //manually call the renderables like super does -> otherwise super renders the background again on top of our stuff
         for (var renderable : this.renderables) {
-            renderable.extractRenderState(guiGraphics, pMouseX, pMouseY, pPartialTick);
+            renderable.extractRenderState(guiGraphics);
         }
 
         //do not translate tooltip, would mess up location

@@ -78,7 +78,7 @@ public final class ScholarshipFeedback {
      * A quiet sound for learning something by using an item.
      */
     public static void learned(ServerPlayer player) {
-        playSound(player, SoundEvents.BOOK_PAGE_TURN, 0.5F, 1.2F);
+        playSound(player, SoundEvents.BOOK_PAGE_TURN.value(), 0.5F, 1.2F);
     }
 
     private static void playSound(ServerPlayer player, SoundEvent sound, float volume, float pitch) {

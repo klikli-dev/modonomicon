@@ -71,17 +71,17 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 dependencies {
     compileOnly project(":common")
 
-    //Jei
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    //Jei (pending 26.4 release)
+//    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+//    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+//    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
-    //REI
-    compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
-    localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
+    //REI (pending 26.4 release)
+//    compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
+//    localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
     //REI pins an older architectury whose mixins do not apply to 26.3 (the dev run fails with an injection error),
     //so the runtime is pinned to the same architectury version as the rest of the project.
-    localRuntime "dev.architectury:architectury-neoforge:${architectury_version}"
+//    localRuntime "dev.architectury:architectury-neoforge:${architectury_version}"
 
 //    implementation "vazkii.patchouli:Patchouli:${minecraft_version}-${patchouli_version}-FORGE"
 
@@ -108,16 +108,22 @@ TaskCollection.metaClass.excludingNeoTasks = { ->
 
 tasks.withType(JavaCompile).excludingNeoTasks().configureEach {
     source(project(":common").sourceSets.main.allSource)
+    exclude '**/integration/recipeviewer/jei/**'
+    exclude '**/integration/recipeviewer/rei/**'
 }
 
 tasks.withType(Javadoc).excludingNeoTasks().configureEach {
     source(project(":common").sourceSets.main.allJava)
+    exclude '**/integration/recipeviewer/jei/**'
+    exclude '**/integration/recipeviewer/rei/**'
 }
 
 tasks.named("sourcesJar", Jar) {
     //for some reason we need item textures in forge too for dev runtime, so we have to set a strategy
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(project(":common").sourceSets.main.allSource)
+    exclude '**/integration/recipeviewer/jei/**'
+    exclude '**/integration/recipeviewer/rei/**'
 }
 
 

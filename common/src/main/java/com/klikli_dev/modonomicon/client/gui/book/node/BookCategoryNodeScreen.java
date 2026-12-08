@@ -30,10 +30,10 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -250,7 +250,7 @@ public class BookCategoryNodeScreen implements BookCategoryScreen {
         } else {
             //for some reason on this one blit overload tex width and height are switched. It does correctly call the followup though, so we have to go along
             //force offset to int here to reduce difference to entry rendering which is pos based and thus int precision only
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.category.getBackground(), innerX, innerY,
+            guiGraphics.blit(GuiPipeline.TEXTURED, this.category.getBackground(), innerX, innerY,
                     (this.scrollX + MAX_SCROLL) / scale + xOffset,
                     (this.scrollY + MAX_SCROLL) / scale + yOffset,
                     innerWidth, innerHeight, (int) (backgroundHeight * backgroundTextureZoomMultiplier), (int) (backgroundWidth * backgroundTextureZoomMultiplier));
@@ -268,7 +268,7 @@ public class BookCategoryNodeScreen implements BookCategoryScreen {
             float parallax1 = parallax / layer.getSpeed();
 
             //for some reason on this one blit overload tex width and height are switched. It does correctly call the followup though, so we have to go along
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, layer.getBackground(), x, y,
+            guiGraphics.blit(GuiPipeline.TEXTURED, layer.getBackground(), x, y,
                     (scrollX + this.getCategory().getMaxScrollX()) / parallax1 + xOffset,
                     (scrollY + this.getCategory().getMaxScrollY()) / parallax1 + yOffset,
                     width, height, (int) (backgroundHeight * backgroundTextureZoomMultiplier), (int) (backgroundWidth * backgroundTextureZoomMultiplier));
@@ -319,15 +319,15 @@ public class BookCategoryNodeScreen implements BookCategoryScreen {
             if (maxSpeed == 0)
                 maxSpeed = 1;
             if (this.getCategory().getMaxScrollX() > 0)
-                scrollFractionX = Mth.clamp(scrollX / this.getCategory().getMaxScrollX() * layer.getSpeed() / maxSpeed, -1, 1);
+                scrollFractionX = Math.clamp(scrollX / this.getCategory().getMaxScrollX() * layer.getSpeed() / maxSpeed, -1, 1);
             if (this.getCategory().getMaxScrollY() > 0)
-                scrollFractionY = Mth.clamp(scrollY / this.getCategory().getMaxScrollY() * layer.getSpeed() / maxSpeed, -1, 1);
+                scrollFractionY = Math.clamp(scrollY / this.getCategory().getMaxScrollY() * layer.getSpeed() / maxSpeed, -1, 1);
         }
 
-        int uOffset = Mth.clamp(Math.round(baseU + (baseSrcWidth - srcWidth) / 2f + scrollFractionX * (textureWidth - srcWidth) / 2f), 0, textureWidth - srcWidth);
-        int vOffset = Mth.clamp(Math.round(baseV + (baseSrcHeight - srcHeight) / 2f + scrollFractionY * (textureHeight - srcHeight) / 2f), 0, textureHeight - srcHeight);
+        int uOffset = Math.clamp(Math.round(baseU + (baseSrcWidth - srcWidth) / 2f + scrollFractionX * (textureWidth - srcWidth) / 2f), 0, textureWidth - srcWidth);
+        int vOffset = Math.clamp(Math.round(baseV + (baseSrcHeight - srcHeight) / 2f + scrollFractionY * (textureHeight - srcHeight) / 2f), 0, textureHeight - srcHeight);
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, layer.getBackground(), x, y,
+        guiGraphics.blit(GuiPipeline.TEXTURED, layer.getBackground(), x, y,
                 uOffset, vOffset, width, height,
                 srcWidth, srcHeight, textureWidth, textureHeight);
     }
@@ -399,13 +399,13 @@ public class BookCategoryNodeScreen implements BookCategoryScreen {
         float scrollFractionX = 0;
         float scrollFractionY = 0;
         if (overscan > 1) {
-            scrollFractionX = this.category.getMaxScrollX() > 0 ? Mth.clamp(this.scrollX / this.category.getMaxScrollX(), -1, 1) : 0;
-            scrollFractionY = this.category.getMaxScrollY() > 0 ? Mth.clamp(this.scrollY / this.category.getMaxScrollY(), -1, 1) : 0;
+            scrollFractionX = this.category.getMaxScrollX() > 0 ? Math.clamp(this.scrollX / this.category.getMaxScrollX(), -1, 1) : 0;
+            scrollFractionY = this.category.getMaxScrollY() > 0 ? Math.clamp(this.scrollY / this.category.getMaxScrollY(), -1, 1) : 0;
         }
-        int uOffset = Mth.clamp(Math.round(baseU + (baseSrcWidth - srcWidth) / 2f + scrollFractionX * (textureWidth - srcWidth) / 2f), 0, textureWidth - srcWidth);
-        int vOffset = Mth.clamp(Math.round(baseV + (baseSrcHeight - srcHeight) / 2f + scrollFractionY * (textureHeight - srcHeight) / 2f), 0, textureHeight - srcHeight);
+        int uOffset = Math.clamp(Math.round(baseU + (baseSrcWidth - srcWidth) / 2f + scrollFractionX * (textureWidth - srcWidth) / 2f), 0, textureWidth - srcWidth);
+        int vOffset = Math.clamp(Math.round(baseV + (baseSrcHeight - srcHeight) / 2f + scrollFractionY * (textureHeight - srcHeight) / 2f), 0, textureHeight - srcHeight);
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.category.getBackground(), x, y,
+        guiGraphics.blit(GuiPipeline.TEXTURED, this.category.getBackground(), x, y,
                 uOffset, vOffset, width, height,
                 srcWidth, srcHeight, textureWidth, textureHeight);
     }
@@ -743,8 +743,8 @@ public class BookCategoryNodeScreen implements BookCategoryScreen {
     }
 
     private void scroll(double pDragX, double pDragY) {
-        this.scrollX = (float) Mth.clamp(this.scrollX - pDragX, -this.getCategory().getMaxScrollX(), this.getCategory().getMaxScrollX());
-        this.scrollY = (float) Mth.clamp(this.scrollY - pDragY, -this.getCategory().getMaxScrollY(), this.getCategory().getMaxScrollY());
+        this.scrollX = (float) Math.clamp(this.scrollX - pDragX, -this.getCategory().getMaxScrollX(), this.getCategory().getMaxScrollX());
+        this.scrollY = (float) Math.clamp(this.scrollY - pDragY, -this.getCategory().getMaxScrollY(), this.getCategory().getMaxScrollY());
     }
 
     /**

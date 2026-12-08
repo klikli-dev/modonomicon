@@ -8,6 +8,9 @@ package com.klikli_dev.modonomicon.client;
 
 import com.klikli_dev.modonomicon.Modonomicon;
 import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.sdl.SDLMouse;
+
+import java.nio.FloatBuffer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
@@ -73,17 +76,10 @@ public class ModonomiconKeys {
         return switch (bound.getType()) {
             //NB: 26.3 removed GLFW/LWJGL input polling; InputConstants.isKeyDown(int) is SDL-based
             case KEYBOARD -> InputConstants.isKeyDown(bound.getValue());
-            //NB: 26.3 mouse buttons are SDL 1-indexed; poll via MouseHandler for left/middle/right,
-            //fall back to vanilla state for extra buttons
-            case MOUSE -> switch (bound.getValue()) {
-                case InputConstants.MOUSE_BUTTON_LEFT ->
-                        Minecraft.getInstance().mouseHandler.isLeftPressed();
-                case InputConstants.MOUSE_BUTTON_MIDDLE ->
-                        Minecraft.getInstance().mouseHandler.isMiddlePressed();
-                case InputConstants.MOUSE_BUTTON_RIGHT ->
-                        Minecraft.getInstance().mouseHandler.isRightPressed();
-                default -> mapping.isDown();
-            };
+            //NB: 26.4 removed MouseHandler#is*Pressed; query SDL mouse state directly (1-indexed buttons).
+            case MOUSE -> bound.getValue() >= 1 && bound.getValue() <= 32
+                    ? (SDLMouse.SDL_GetMouseState((FloatBuffer) null, (FloatBuffer) null) & (1 << (bound.getValue() - 1))) != 0
+                    : mapping.isDown();
         };
     }
 }

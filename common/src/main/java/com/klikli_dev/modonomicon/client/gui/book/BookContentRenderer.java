@@ -90,8 +90,8 @@ public class BookContentRenderer {
 
     public static void playTurnPageSound(Book book) {
         if (ClientTicks.ticks - lastTurnPageSoundTime > 6) {
-            var sound = BuiltInRegistries.SOUND_EVENT.getValue(book.getTurnPageSound());
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, (float) (0.7 + Math.random() * 0.3)));
+            BuiltInRegistries.SOUND_EVENT.get(book.getTurnPageSound()).ifPresent(sound ->
+                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, (float) (0.7 + Math.random() * 0.3), 0.25F)));
             lastTurnPageSoundTime = ClientTicks.ticks;
         }
     }

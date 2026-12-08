@@ -22,19 +22,34 @@ loom {
     }
 }
 
+sourceSets {
+    main {
+        java {
+            //JEI and REI are pending 26.4 releases
+            exclude '**/integration/recipeviewer/jei/**'
+            exclude '**/integration/recipeviewer/rei/**'
+        }
+    }
+}
+
+sourcesJar {
+    exclude '**/integration/recipeviewer/jei/**'
+    exclude '**/integration/recipeviewer/rei/**'
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
 
     compileOnly group: 'org.spongepowered', name: 'mixin', version: "${mixin_version}"
     implementation group: 'com.google.code.findbugs', name: 'jsr305', version: "${jsr305_version}"
 
-//    Jei
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+//    Jei (pending 26.4 release)
+//    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
 
-//    REI
-    compileOnly "dev.architectury:architectury-fabric:${architectury_version}"
-    compileOnly "me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}"
-    compileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
+//    REI (pending 26.4 release)
+//    compileOnly "dev.architectury:architectury-fabric:${architectury_version}"
+//    compileOnly "me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}"
+//    compileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
 
     //commonmark
     //here we just need to add it to the classpaths, forge/fabric will put it in the jar for distribution

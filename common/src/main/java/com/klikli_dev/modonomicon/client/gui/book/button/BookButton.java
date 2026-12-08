@@ -13,7 +13,6 @@ import com.klikli_dev.modonomicon.client.gui.book.theme.GuiButtonSprites;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 
 import net.minecraft.network.chat.Component;
 
@@ -41,7 +40,7 @@ public class BookButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         this.active = this.displayCondition.get();
         if (!this.active) return;
 

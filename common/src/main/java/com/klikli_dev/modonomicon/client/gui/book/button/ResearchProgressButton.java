@@ -89,7 +89,7 @@ public class ResearchProgressButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         this.active = this.hasVisibleResearchProgress.get() || this.hasAnyResearchProgress.get();
         if (!this.active) return;
 
@@ -120,7 +120,7 @@ public class ResearchProgressButton extends Button {
 
         guiGraphics.pose().popMatrix();
 
-        this.updateCustomTooltip(guiGraphics, i, j);
+        this.updateCustomTooltip(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
     }
 
     private void updateCustomTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {

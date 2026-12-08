@@ -36,7 +36,7 @@ public class ShowBookmarksButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         if (this.visible) {
             int xOffset = this.parent.getBook().theme().layout().searchButtonXOffset();
             var background = this.parent.getBook().theme().content().showBookmarksButton().state(this.isHovered(), false);

@@ -36,7 +36,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.server.packs.PackType;
 
 public class ModonomiconFabricClient implements ClientModInitializer {
@@ -85,18 +86,17 @@ public class ModonomiconFabricClient implements ClientModInitializer {
         });
 
         //render multiblock hud
-        HudElementRegistry.addLast(Modonomicon.loc("multiblock_preview_hud"), (context, tickCounter) -> {
-            MultiblockPreviewRenderer.onRenderHUD(context, tickCounter.getGameTimeDeltaPartialTick(true));
+        HudElementRegistry.addLast(Modonomicon.loc("multiblock_preview_hud"), context -> {
+            MultiblockPreviewRenderer.onRenderHUD(context, context.partialTicks());
         });
 
         //register client side reload listener that will reset the fallback font to handle locale changes on the fly
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(Modonomicon.loc("book_data_manager_client"), BookDataManager.Client.get());
 
         //register item model properties
-        ConditionalItemModelProperties.ID_MAPPER.put(
-                // The registry name
+        Registry.register(
+                BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE,
                 Modonomicon.loc("is_book_open"),
-                // The map codec
                 IsBookOpen.MAP_CODEC
         );
 

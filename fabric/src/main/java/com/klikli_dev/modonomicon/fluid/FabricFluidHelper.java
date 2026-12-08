@@ -33,7 +33,7 @@ public class FabricFluidHelper implements FluidHelper {
         var variant = new FabricFluidHolder(fluidHolder).toVariant();
         Fluid fluidType = fluidHolder.getFluid().value();
         try {
-            if (fluidType.isSame(Fluids.EMPTY)) {
+            if (fluidType == Fluids.EMPTY) {
                 return new ArrayList<>();
             }
 

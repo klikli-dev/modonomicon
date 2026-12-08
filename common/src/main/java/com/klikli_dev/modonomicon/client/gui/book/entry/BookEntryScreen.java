@@ -757,7 +757,7 @@ public abstract class BookEntryScreen extends BookPaginatedScreen implements Con
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         //do not render background because we are on a gui stack and double blur would crash
     }
 

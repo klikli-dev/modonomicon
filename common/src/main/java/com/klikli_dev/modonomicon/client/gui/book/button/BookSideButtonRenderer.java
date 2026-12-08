@@ -98,7 +98,7 @@ public final class BookSideButtonRenderer {
      * Side button sprites start {@link #BUTTON_SLIDE_OFFSET} pixels inside the button, so they can not show more than that under the frame.
      */
     public static int clampFrameOverlap(int frameOverlap) {
-        return Mth.clamp(frameOverlap, 0, BUTTON_SLIDE_OFFSET);
+        return Math.clamp(frameOverlap, 0, BUTTON_SLIDE_OFFSET);
     }
 
     public static void renderRightIcon(GuiGraphicsExtractor guiGraphics, GuiSprite icon, int buttonX, int buttonY, int buttonWidth) {

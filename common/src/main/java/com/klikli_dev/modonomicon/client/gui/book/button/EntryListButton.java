@@ -60,8 +60,9 @@ public class EntryListButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int j, float partialTicks) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         if (this.active) {
+            float partialTicks = guiGraphics.partialTicks();
             if (this.isHovered()) {
                 this.timeHovered = Math.min(ANIM_TIME, this.timeHovered + ClientTicks.delta);
             } else {

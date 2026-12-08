@@ -19,7 +19,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,14 +41,14 @@ public class NeoFluidHelper implements FluidHelper {
         FluidStack fluidStack = NeoFluidHolder.toStack(fluidHolder);
         Fluid fluidType = fluidStack.getFluid();
         try {
-            if (fluidType.isSame(Fluids.EMPTY)) {
+            if (fluidType == Fluids.EMPTY) {
                 return new ArrayList<>();
             }
 
             List<Component> tooltip = getTooltipBase(fluidStack, tooltipFlag);
 
             long amount = fluidStack.getAmount();
-            long milliBuckets = (amount * 1000) / FluidType.BUCKET_VOLUME;
+            long milliBuckets = (amount * 1000) / FluidHolder.BUCKET_VOLUME;
 
             if (tooltipMode == TooltipMode.SHOW_AMOUNT_AND_CAPACITY) {
                 MutableComponent amountString = Component.translatable(ModonomiconConstants.I18n.Tooltips.FLUID_AMOUNT_AND_CAPACITY, milliBuckets, capacity);
@@ -70,7 +69,7 @@ public class NeoFluidHelper implements FluidHelper {
     private static List<Component> getTooltipBase(FluidStack fluidStack, TooltipFlag tooltipFlag) {
         List<Component> tooltip = new ArrayList<>();
         Fluid fluid = fluidStack.getFluid();
-        if (fluid.isSame(Fluids.EMPTY)) {
+        if (fluid == Fluids.EMPTY) {
             return tooltip;
         }
 

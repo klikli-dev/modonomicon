@@ -36,7 +36,7 @@ public class CategoryButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         if (this.visible) {
             guiGraphics.pose().pushMatrix();
             int xOffset = this.getCategory().getBook().theme().layout().categoryButtonXOffset();
