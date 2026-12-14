@@ -106,22 +106,6 @@ minecraft {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
-//Workaround for the empty 26.3 client-extra (MCP config 26.3-20260918.230105 ships no vanilla client
-//resources): builds a stub jar whose file name starts with 'client-extra' so Forge's
-//ForgeUserdevLaunchHandler.findJarOnClasspath picks it up for the minecraft game module, providing a
-//stub assets/minecraft/lang/en_us.json. Without it vanilla Language.<clinit> NPEs during
-//ForgeBootstrap, before any mod code runs. See forge/dev-run-resources/README.md.
-//Remove once client-extra is fixed upstream.
-def clientExtraStubJar = tasks.register('clientExtraStubJar', Jar) {
-    archiveBaseName.set('client-extra-dev-stub')
-    archiveVersion.set('')
-    archiveClassifier.set('')
-    destinationDirectory.set(layout.buildDirectory.dir('dev-run-resources'))
-    from('dev-run-resources') {
-        include 'assets/**'
-    }
-}
-
 dependencies {
     //note: no mixin annotationProcessor here. With mojmap there is no obfuscation to remap to,
     //and the mixin AP emits "Unable to locate obfuscation mapping" errors without a gradle mixin plugin.
@@ -129,22 +113,16 @@ dependencies {
 
     compileOnly project(":common")
 
-    //Workaround for empty client-extra on 26.3 (MCP config 26.3-20260918.230105 ships no vanilla
-    //client resources): provides a stub assets/minecraft/lang/en_us.json so vanilla Language.<clinit>
-    //does not NPE during ForgeBootstrap. Runtime-only: never compiled, never packaged into the mod jar.
-    //See forge/dev-run-resources/README.md. Remove once client-extra is fixed upstream.
-    runtimeOnly files(clientExtraStubJar)
-
-    //Jei
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    //Jei (pending 26.4 release)
+    //compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    //compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     //The neoforge jar is fat and embeds common/lib/gui/api classes, so its transitive
     //mezz.jei modules must be excluded: otherwise the run's module path contains the same
     //packages twice (e.g. mezz.jei.api.constants in jei.neoforge and jei.common.api) and
     //JPMS resolution fails with "Modules jei.neoforge and jei.common.api export package ...".
-    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") {
-        exclude group: "mezz.jei"
-    }
+    //runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") {
+    //    exclude group: "mezz.jei"
+    //}
 
 //    implementation "vazkii.patchouli:Patchouli:${minecraft_version}-${patchouli_version}-FORGE"
 
@@ -176,6 +154,8 @@ test {
 
 tasks.withType(JavaCompile).configureEach {
     source(project(":common").sourceSets.main.allSource)
+    //JEI is pending a 26.4 release, so exclude its integration like the other loaders do.
+    exclude '**/integration/recipeviewer/jei/**'
     //REI has no Forge build for this Minecraft version, so the integration is only shipped on Fabric and NeoForge.
     //RecipeViewerRegistry references the plugin class by name only, so excluding it here keeps the rest of the
     //recipe viewer abstraction working without putting REI on the Forge classpath.
@@ -184,13 +164,16 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.withType(Javadoc).configureEach {
     source(project(":common").sourceSets.main.allJava)
+    exclude '**/integration/recipeviewer/jei/**'
+    exclude '**/integration/recipeviewer/rei/**'
 }
 
 tasks.named("sourcesJar", Jar) {
     //for some reason we need item textures in forge too for dev runtime, so we have to set a strategy
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(project(":common").sourceSets.main.allSource)
-    //keep the sources jar in sync with the compiled jar, which does not contain the REI integration
+    //keep the sources jar in sync with the compiled jar, which does not contain the JEI/REI integrations
+    exclude '**/integration/recipeviewer/jei/**'
     exclude '**/integration/recipeviewer/rei/**'
 }
 

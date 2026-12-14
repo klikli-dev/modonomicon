@@ -28,5 +28,4 @@ rootProject.name = 'Modonomicon ' + minecraft_version
 include("common")
 include("fabric")
 include("neo")
-//Forge 26.4 is not yet available
-//include("forge")
+include("forge")

@@ -40,11 +40,12 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.commands.RenderPassDescriptor;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.client.renderer.RenderBuffers;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -66,8 +67,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
-
-import java.util.OptionalDouble;
+import net.minecraftforge.registries.RegisterEvent;
 
 @Mod(Modonomicon.MOD_ID)
 public class ModonomiconForge {
@@ -219,6 +219,8 @@ public class ModonomiconForge {
                 e.register(ModonomiconKeys.OPEN_ASSOCIATED_ENTRY);
             });
             RegisterClientTooltipComponentFactoriesEvent.BUS.addListener(AssociatedItemTooltipHandler::onRegisterFactories);
+            RegisterEvent.getBus(modBusGroup).addListener((RegisterEvent e) ->
+                    e.register(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, Modonomicon.loc("is_book_open"), () -> IsBookOpen.MAP_CODEC));
             RenderTooltipEvent.GatherComponents.BUS.addListener(AssociatedItemTooltipHandler::onGatherComponents);
 
             ModelEvent.ModifyBakingResult.BUS.addListener(Client::onModifyBakingResult);
@@ -303,16 +305,6 @@ public class ModonomiconForge {
                 MultiblockPreviewRenderer.onClientTick(Minecraft.getInstance());
             });
 
-            //register item model properties
-            event.enqueueWork(() -> {
-                ConditionalItemModelProperties.ID_MAPPER.put(
-                        // The registry name
-                        Modonomicon.loc("is_book_open"),
-                        // The map codec
-                        IsBookOpen.MAP_CODEC
-                );
-            });
-
         }
 
         public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
@@ -361,10 +353,10 @@ public class ModonomiconForge {
             //NB: prepareFrame (which uploads staged vertices via copyToBuffer) must run BEFORE the
             //RenderPass is opened - the encoder rejects buffer copies while a pass is open.
             RenderTarget target = bundle.main.get();
-            RenderPassDescriptor descriptor = RenderPassDescriptor.builder(() -> "modonomicon:multiblock_preview")
-                    .withColorAttachment(target.getColorTextureView())
-                    .withDepthAttachment(target.getDepthTextureView(), OptionalDouble.empty())
-                    .build();
+            RenderPassDescriptor.Builder descriptorBuilder = RenderPassDescriptor.builder(() -> "modonomicon:multiblock_preview", RenderPassLayouts.COLOR_DEPTH);
+            descriptorBuilder.withAttachment(target.getColorTextureView());
+            descriptorBuilder.withAttachment(target.getDepthTextureView());
+            RenderPassDescriptor descriptor = descriptorBuilder.build();
             try (FeatureRenderDispatcher.PreparedFrame frame = multiblockFeatureDispatcher.prepareFrame(collector);
                  RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(descriptor)) {
                 RenderSystem.bindDefaultUniforms(renderPass);
