@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.4-2.28.0] - 2026-12-14
+### :sparkles: New Features
+- [`043351a`](https://github.com/klikli-dev/modonomicon/commit/043351a8d5ed38f7724d34e408f1d2e0cc2ac5f6) - re-enable jei integration for Minecraft 26.4 *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.4-2.26.0] - 2026-12-08
 ### :sparkles: New Features
 - [`5534e57`](https://github.com/klikli-dev/modonomicon/commit/5534e57a2fb82956e7cc974359757a3f3663b387) - update to Minecraft 26.4 *(PR [#444](https://github.com/klikli-dev/modonomicon/pull/444) by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2609,3 +2614,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.3-2.25.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.24.1...release/v26.3-2.25.0
 [release/v26.3-2.26.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.3-2.25.0...release/v26.3-2.26.0
 [release/v26.4-2.26.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-0.0.0...release/v26.4-2.26.0
+[release/v26.4-2.28.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.27.0...release/v26.4-2.28.0
