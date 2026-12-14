@@ -25,15 +25,13 @@ loom {
 sourceSets {
     main {
         java {
-            //JEI and REI are pending 26.4 releases
-            exclude '**/integration/recipeviewer/jei/**'
+            //REI is pending a 26.4 release
             exclude '**/integration/recipeviewer/rei/**'
         }
     }
 }
 
 sourcesJar {
-    exclude '**/integration/recipeviewer/jei/**'
     exclude '**/integration/recipeviewer/rei/**'
 }
 
@@ -43,8 +41,8 @@ dependencies {
     compileOnly group: 'org.spongepowered', name: 'mixin', version: "${mixin_version}"
     implementation group: 'com.google.code.findbugs', name: 'jsr305', version: "${jsr305_version}"
 
-//    Jei (pending 26.4 release)
-//    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+//    Jei
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
 
 //    REI (pending 26.4 release)
 //    compileOnly "dev.architectury:architectury-fabric:${architectury_version}"

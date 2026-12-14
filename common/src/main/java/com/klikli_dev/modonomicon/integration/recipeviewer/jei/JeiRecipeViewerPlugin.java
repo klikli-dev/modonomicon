@@ -59,7 +59,8 @@ public class JeiRecipeViewerPlugin implements IModPlugin, RecipeViewerPlugin {
     public void registerItemSubtypes(@NotNull ISubtypeRegistration registration) {
         registration.registerSubtypeInterpreter(VanillaTypes.ITEM_STACK, ItemRegistry.MODONOMICON.get(), (stack, context) -> {
             if (!stack.has(DataComponentRegistry.BOOK_ID.get())) {
-                return "";
+                //null omits this interpreter's contribution, so stacks without a book id keep the default subtype
+                return null;
             }
             return Objects.toString(stack.get(DataComponentRegistry.BOOK_ID.get()));
         });
@@ -91,7 +92,7 @@ public class JeiRecipeViewerPlugin implements IModPlugin, RecipeViewerPlugin {
             return RecipeLookupResult.FAIL;
         }
 
-        return new RecipeLookupResult("jei", SCORE, screen -> runtime.getRecipesGui().show(focus));
+        return new RecipeLookupResult("jei", SCORE, screen -> runtime.getGuiRuntime().getRecipesGui().show(focus));
     }
 
     @Override

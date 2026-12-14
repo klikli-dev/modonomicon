@@ -32,10 +32,10 @@ dependencies {
 //    implementation "io.github.llamalad7:mixinextras-fabric:0.5.0"
     //implementation project(path: ":common", configuration: "namedElements")
 
-    //Jei (pending 26.4 release)
-//    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-//    compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
-//    runtimeOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+    //Jei
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
 
     //REI (pending 26.4 release)
 //    compileOnly "dev.architectury:architectury-fabric:${architectury_version}"
@@ -97,18 +97,15 @@ sourceSets.main.resources.srcDir 'src/generated/resources'
 
 tasks.named("compileJava", JavaCompile).configure {
     source(project(":common").sourceSets.main.allSource)
-    exclude '**/integration/recipeviewer/jei/**'
     exclude '**/integration/recipeviewer/rei/**'
 }
 
 tasks.withType(Javadoc).configureEach {
     source(project(":common").sourceSets.main.allJava)
-    exclude '**/integration/recipeviewer/jei/**'
     exclude '**/integration/recipeviewer/rei/**'
 }
 tasks.named("sourcesJar", Jar) {
     from(project(":common").sourceSets.main.allSource)
-    exclude '**/integration/recipeviewer/jei/**'
     exclude '**/integration/recipeviewer/rei/**'
 }
 

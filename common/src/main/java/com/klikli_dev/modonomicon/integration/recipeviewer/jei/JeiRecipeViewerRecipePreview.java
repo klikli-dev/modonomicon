@@ -48,14 +48,12 @@ public class JeiRecipeViewerRecipePreview implements RecipeViewerRecipePreview {
                 pose.scale(scale, scale);
             }
 
-            //the drawable lives in an unscaled local frame, so convert the mouse into that frame
-            int localMouseX = toLocal(mouseX - x, scale);
-            int localMouseY = toLocal(mouseY - y, scale);
-
             //position the layout so that its border starts at the local origin
             var border = this.getBorder();
             this.drawable.setPosition(border, border);
-            this.drawable.drawRecipe(guiGraphics, localMouseX, localMouseY);
+            //JEI derives the hovered slot from the extractor's screen mouse transformed through the current pose,
+            //so the pose pushed above (page position + scale) is what maps the real mouse into the layout's frame
+            this.drawable.drawRecipe(guiGraphics);
         } finally {
             pose.popMatrix();
         }
@@ -92,7 +90,7 @@ public class JeiRecipeViewerRecipePreview implements RecipeViewerRecipePreview {
 
         var role = uses ? RecipeIngredientRole.INPUT : RecipeIngredientRole.OUTPUT;
         var focus = this.runtime.getJeiHelpers().getFocusFactory().createFocus(role, ingredient);
-        this.runtime.getRecipesGui().show(focus);
+        this.runtime.getGuiRuntime().getRecipesGui().show(focus);
         return true;
     }
 
@@ -112,11 +110,21 @@ public class JeiRecipeViewerRecipePreview implements RecipeViewerRecipePreview {
             }
         }
 
-        //JEI computes the hovered slot from (mouse - area) but draws the tooltip at the given mouse position in
-        //screen space. To keep both correct while the preview is scaled, we shift the layout so that the local
-        //hit-test matches, while the tooltip is still placed at the real screen mouse.
-        this.drawable.setPosition(screenMouseX - localMouseX + border, screenMouseY - localMouseY + border);
-        this.drawable.drawOverlays(guiGraphics, screenMouseX, screenMouseY);
+        //JEI derives the hovered slot from the extractor's screen mouse transformed through the current pose and
+        //draws the tooltip at that screen mouse position, so push the same pose used in render() (page position +
+        //scale) and let JEI transform the mouse into the layout's frame itself.
+        var pose = guiGraphics.pose();
+        pose.pushMatrix();
+        try {
+            pose.translate(x, y);
+            if (scale != 1.0f) {
+                pose.scale(scale, scale);
+            }
+            this.drawable.setPosition(border, border);
+            this.drawable.drawOverlays(guiGraphics);
+        } finally {
+            pose.popMatrix();
+        }
     }
 
     private static int toLocal(int pageRelative, float scale) {
