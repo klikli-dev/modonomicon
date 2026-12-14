@@ -6,7 +6,6 @@
 
 package com.klikli_dev.modonomicon.datagen;
 
-import com.klikli_dev.modonomicon.Modonomicon;
 import com.klikli_dev.modonomicon.registry.ItemRegistry;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -19,7 +18,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class ModonomiconModelProvider extends ModelProvider {
     public ModonomiconModelProvider(PackOutput packOutput) {
-        super(packOutput, Modonomicon.MOD_ID);
+        super(packOutput);
     }
 
     public void generateFlatItem(Item item, String suffix, ItemModelGenerators itemModelGenerator) {

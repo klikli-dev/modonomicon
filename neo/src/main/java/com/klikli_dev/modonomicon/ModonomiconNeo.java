@@ -56,7 +56,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.resource.ContextAwareReloadListener;
@@ -216,7 +216,7 @@ public class ModonomiconNeo {
         //Client stuff
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             modEventBus.addListener(Client::onClientSetup);
-            modEventBus.addListener(Client::onRegisterGuiOverlays);
+            modEventBus.addListener(Client::onRegisterHudLayers);
             modEventBus.addListener(Client::onModifyBakingResult);
             modEventBus.addListener(Client::onRegisterPipRenderers);
             modEventBus.addListener((RegisterKeyMappingsEvent e) -> {
@@ -294,8 +294,8 @@ public class ModonomiconNeo {
             modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         }
 
-        public static void onRegisterGuiOverlays(RegisterGuiLayersEvent event) {
-            event.registerBelow(VanillaGuiLayers.BOSS_OVERLAY, Modonomicon.loc("multiblock_hud"), guiGraphics -> MultiblockPreviewRenderer.onRenderHUD(guiGraphics, guiGraphics.partialTicks()));
+        public static void onRegisterHudLayers(RegisterHudLayersEvent event) {
+            event.registerBelow(VanillaHudLayers.BOSS_OVERLAY, Modonomicon.loc("multiblock_hud"), guiGraphics -> MultiblockPreviewRenderer.onRenderHUD(guiGraphics, guiGraphics.partialTicks()));
         }
 
         public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {

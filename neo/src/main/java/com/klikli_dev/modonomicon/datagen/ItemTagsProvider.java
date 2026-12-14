@@ -4,7 +4,6 @@
 
 package com.klikli_dev.modonomicon.datagen;
 
-import com.klikli_dev.modonomicon.Modonomicon;
 import com.klikli_dev.modonomicon.registry.ItemRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -17,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ItemTagsProvider extends TagsProvider<Item> {
     public ItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.ITEM, lookupProvider, Modonomicon.MOD_ID);
+        super(output, Registries.ITEM, lookupProvider);
     }
 
     @Override

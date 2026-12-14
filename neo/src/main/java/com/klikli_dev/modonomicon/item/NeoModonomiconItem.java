@@ -6,8 +6,6 @@
 
 package com.klikli_dev.modonomicon.item;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,7 +15,8 @@ public class NeoModonomiconItem extends ModonomiconItem {
     }
 
     @Nullable
-    public String getCreatorModId(HolderLookup.Provider registries, ItemStack itemStack) {
+    @Override
+    public String getCreatorModId(ItemStack itemStack) {
         var bookId = getBookId(itemStack);
         if (bookId != null) {
             return bookId.getNamespace();
