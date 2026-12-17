@@ -87,7 +87,7 @@ public class ModonomiconFabricClient implements ClientModInitializer {
 
         //render multiblock hud
         HudElementRegistry.addLast(Modonomicon.loc("multiblock_preview_hud"), context -> {
-            MultiblockPreviewRenderer.onRenderHUD(context, context.partialTicks());
+            MultiblockPreviewRenderer.onRenderHUD(context, context.deltaTracker().getGameTimeDeltaPartialTick(true));
         });
 
         //register client side reload listener that will reset the fallback font to handle locale changes on the fly

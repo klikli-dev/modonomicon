@@ -295,7 +295,7 @@ public class ModonomiconNeo {
         }
 
         public static void onRegisterHudLayers(RegisterHudLayersEvent event) {
-            event.registerBelow(VanillaHudLayers.BOSS_OVERLAY, Modonomicon.loc("multiblock_hud"), guiGraphics -> MultiblockPreviewRenderer.onRenderHUD(guiGraphics, guiGraphics.partialTicks()));
+            event.registerBelow(VanillaHudLayers.BOSS_OVERLAY, Modonomicon.loc("multiblock_hud"), guiGraphics -> MultiblockPreviewRenderer.onRenderHUD(guiGraphics, guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(true)));
         }
 
         public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {

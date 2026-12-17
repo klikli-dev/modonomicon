@@ -62,14 +62,13 @@ public class EntryListButton extends Button {
     @Override
     protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         if (this.active) {
-            float partialTicks = guiGraphics.partialTicks();
             if (this.isHovered()) {
                 this.timeHovered = Math.min(ANIM_TIME, this.timeHovered + ClientTicks.delta);
             } else {
                 this.timeHovered = Math.max(0, this.timeHovered - ClientTicks.delta);
             }
 
-            float time = Math.max(0, Math.min(ANIM_TIME, this.timeHovered + (this.isHovered() ? partialTicks : -partialTicks)));
+            float time = Math.max(0, Math.min(ANIM_TIME, this.timeHovered));
             float widthFract = time / ANIM_TIME;
             boolean locked = !BookServices.visibility().isAccessible(Minecraft.getInstance().player, this.entry);
 

@@ -16,9 +16,10 @@ public class ClientTicks {
     public static float total = 0;
 
     private static void calcDelta() {
-        float oldTotal = total;
-        total = ticks + partialTicks;
-        delta = total - oldTotal;
+        //Use the real-time frame delta instead of ticks + partialTicks: while the game is paused
+        //the partial tick is frozen, which would make the derived delta a 20Hz pulse.
+        delta = Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks();
+        total += delta;
     }
 
     public static void renderTickStart(float pt) {
@@ -32,8 +33,6 @@ public class ClientTicks {
     public static void endClientTick(Minecraft mc) {
         ticks++;
         partialTicks = 0;
-
-        calcDelta();
 
         AssociatedHoverTracker.onClientTick(mc);
     }
