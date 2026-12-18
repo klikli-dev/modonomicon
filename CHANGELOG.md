@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v1.21.1-1.123.4] - 2026-12-18
+### :bug: Bug Fixes
+- [`16f64fa`](https://github.com/klikli-dev/modonomicon/commit/16f64fa0282103dd70c369153b90ac4314d0e9c3) - **fabric**: replace @Redirect with @WrapOperation in MixinGameRenderer to fix crash on older Fabric Loader *(PR [#447](https://github.com/klikli-dev/modonomicon/pull/447) by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v1.21.1-1.123.3] - 2026-12-06
 ### :bug: Bug Fixes
 - [`3995d35`](https://github.com/klikli-dev/modonomicon/commit/3995d355c621f68098db1b015e06a9d9ca72c4ae) - prevent null book save data on client overworld unload and server access *(PR [#443](https://github.com/klikli-dev/modonomicon/pull/443) by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2493,3 +2498,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v1.21.1-1.123.1]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.0...release/v1.21.1-1.123.1
 [release/v1.21.1-1.123.2]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.1...release/v1.21.1-1.123.2
 [release/v1.21.1-1.123.3]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.2...release/v1.21.1-1.123.3
+[release/v1.21.1-1.123.4]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.3...release/v1.21.1-1.123.4
