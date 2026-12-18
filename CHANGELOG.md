@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.4-2.28.2] - 2026-12-18
+### :bug: Bug Fixes
+- [`e83b795`](https://github.com/klikli-dev/modonomicon/commit/e83b795a3e561be25aa2489db6d9827f17b2359c) - **gui**: keep hover shadow and HUD animations smooth while paused *(PR [#445](https://github.com/klikli-dev/modonomicon/pull/445) by [@Snownee](https://github.com/Snownee))*
+
+
 ## [release/v26.4-2.28.1] - 2026-12-14
 ### :wrench: Chores
 - [`9ffbbd2`](https://github.com/klikli-dev/modonomicon/commit/9ffbbd28a4b141ddacf9ba4f6c14e4d757ac525f) - update NeoForge to 26.4.0.32-beta *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2621,3 +2626,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.4-2.26.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-0.0.0...release/v26.4-2.26.0
 [release/v26.4-2.28.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.27.0...release/v26.4-2.28.0
 [release/v26.4-2.28.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.28.0...release/v26.4-2.28.1
+[release/v26.4-2.28.2]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.28.1...release/v26.4-2.28.2
