@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.4-2.29.0] - 2026-12-18
+### :sparkles: New Features
+- [`83c2f8e`](https://github.com/klikli-dev/modonomicon/commit/83c2f8e32c2e3e5b9f759f0c686ad91487d1ecc8) - **datagen**: add text page, recipe tab and stage condition helpers to entry providers *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.4-2.28.3] - 2026-12-18
 ### :bug: Bug Fixes
 - [`9b0b886`](https://github.com/klikli-dev/modonomicon/commit/9b0b886668d87b4a2b6f99371e534c52b789c27d) - **fluid**: tint book fluids with the stack's fluid tint source *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2633,3 +2638,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.4-2.28.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.28.0...release/v26.4-2.28.1
 [release/v26.4-2.28.2]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.28.1...release/v26.4-2.28.2
 [release/v26.4-2.28.3]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.28.2...release/v26.4-2.28.3
+[release/v26.4-2.29.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.28.3...release/v26.4-2.29.0
