@@ -15,14 +15,24 @@ import com.klikli_dev.modonomicon.api.datagen.book.BookEntryTabModel;
 import com.klikli_dev.modonomicon.api.datagen.book.BookIconModel;
 import com.klikli_dev.modonomicon.api.datagen.book.condition.BookConditionModel;
 import com.klikli_dev.modonomicon.api.datagen.book.condition.BookNoneConditionModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookBlastingRecipePageModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookCampfireCookingRecipePageModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookCraftingRecipePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookPageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookScholarshipPageModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookSmeltingRecipePageModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookSmithingRecipePageModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookSmokingRecipePageModel;
 import com.klikli_dev.modonomicon.api.datagen.book.page.BookStageRequirementsPageModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookStonecuttingRecipePageModel;
+import com.klikli_dev.modonomicon.api.datagen.book.page.BookTextPageModel;
 import com.klikli_dev.modonomicon.api.datagen.research.ResearchDisplayModel;
 import com.klikli_dev.modonomicon.api.datagen.research.ResearchStageRef;
 import com.klikli_dev.modonomicon.book.ScholarshipDisplay;
 import com.klikli_dev.modonomicon.client.gui.book.theme.GuiSprite;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.phys.Vec2;
 
 import java.util.ArrayList;
@@ -82,6 +92,38 @@ public abstract class EntryProvider extends ModonomiconProviderBase {
      */
     protected void pageText(String text, Object... args) {
         this.add(this.context().pageText(), text, args);
+    }
+
+    /**
+     * Adds a text page with the given id, title and text. The title and text are added to the underlying language provider
+     * for the page, so they are given as literal English texts.
+     *
+     * @param pageId the page id
+     * @param title  the literal English title of the page
+     * @param text   the literal English text of the page
+     */
+    protected BookTextPageModel textPage(String pageId, String title, String text) {
+        var page = this.page(pageId, () -> BookTextPageModel.create()
+                .withTitle(this.context().pageTitle())
+                .withText(this.context().pageText()));
+        this.pageTitle(title);
+        this.pageText(text);
+        return page;
+    }
+
+    /**
+     * Adds a text page without a title with the given id and text. The text is added to the underlying language provider
+     * for the page, so it is given as literal English text. The page is shown without a title separator.
+     *
+     * @param pageId the page id
+     * @param text   the literal English text of the page
+     */
+    protected BookTextPageModel textPage(String pageId, String text) {
+        var page = this.page(pageId, () -> BookTextPageModel.create()
+                .withShowTitleSeparator(false)
+                .withText(this.context().pageText()));
+        this.pageText(text);
+        return page;
     }
 
     /**
@@ -199,6 +241,149 @@ public abstract class EntryProvider extends ModonomiconProviderBase {
      */
     protected BookEntryTabModel entryTab(String id, Supplier<BookEntryTabModel> modelSupplier) {
         return this.addTab(id, modelSupplier);
+    }
+
+    /**
+     * Adds a tab for the entry that opens the given recipe page over the book, on the right edge.
+     * The tab icon is derived from the recipe output. The tab is declared like {@link #tab(String, Supplier)}, so it is
+     * pinned to the most recently declared page.
+     *
+     * @param tabId the tab id
+     * @param title the literal English title of the tab, shown as its tooltip
+     * @param page  the page the tab opens
+     */
+    protected BookEntryTabModel recipeTab(String tabId, String title, BookPageModel<?> page) {
+        var tab = this.tab(tabId, () -> BookEntryTabModel.create()
+                .withPage(page)
+                .withTitle(this.tabTitleKey())
+        );
+        this.tabTitle(title);
+        return tab;
+    }
+
+    /**
+     * Adds a tab for the entry that opens the given recipe page over the book, on the right edge, with an explicit tab
+     * icon instead of the one derived from the recipe output. Used for recipe types whose outputs are not reported by a
+     * recipe display.
+     *
+     * @param tabId the tab id
+     * @param title the literal English title of the tab, shown as its tooltip
+     * @param page  the page the tab opens
+     * @param icon  the icon of the tab
+     */
+    protected BookEntryTabModel recipeTab(String tabId, String title, BookPageModel<?> page, ItemLike icon) {
+        var tab = this.tab(tabId, () -> BookEntryTabModel.create()
+                .withPage(page)
+                .withIcon(icon)
+                .withTitle(this.tabTitleKey())
+        );
+        this.tabTitle(title);
+        return tab;
+    }
+
+    /**
+     * Adds a tab opening the crafting recipe with the given id. The title is the output's name.
+     */
+    protected BookEntryTabModel craftingTab(String tabId, String title, Identifier recipeId) {
+        return this.recipeTab(tabId, title, BookCraftingRecipePageModel.create()
+                .withRecipeId1(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the crafting recipe with the given id, resolved in the book's namespace. The title is the output's name.
+     */
+    protected BookEntryTabModel craftingTab(String tabId, String title, String recipeId) {
+        return this.craftingTab(tabId, title, this.modLoc(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the smelting recipe with the given id. The title is the output's name.
+     */
+    protected BookEntryTabModel smeltingTab(String tabId, String title, Identifier recipeId) {
+        return this.recipeTab(tabId, title, BookSmeltingRecipePageModel.create()
+                .withRecipeId1(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the smelting recipe with the given id, resolved in the book's namespace. The title is the output's name.
+     */
+    protected BookEntryTabModel smeltingTab(String tabId, String title, String recipeId) {
+        return this.smeltingTab(tabId, title, this.modLoc(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the blasting recipe with the given id. The title is the output's name.
+     */
+    protected BookEntryTabModel blastingTab(String tabId, String title, Identifier recipeId) {
+        return this.recipeTab(tabId, title, BookBlastingRecipePageModel.create()
+                .withRecipeId1(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the blasting recipe with the given id, resolved in the book's namespace. The title is the output's name.
+     */
+    protected BookEntryTabModel blastingTab(String tabId, String title, String recipeId) {
+        return this.blastingTab(tabId, title, this.modLoc(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the smoking recipe with the given id. The title is the output's name.
+     */
+    protected BookEntryTabModel smokingTab(String tabId, String title, Identifier recipeId) {
+        return this.recipeTab(tabId, title, BookSmokingRecipePageModel.create()
+                .withRecipeId1(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the smoking recipe with the given id, resolved in the book's namespace. The title is the output's name.
+     */
+    protected BookEntryTabModel smokingTab(String tabId, String title, String recipeId) {
+        return this.smokingTab(tabId, title, this.modLoc(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the campfire cooking recipe with the given id. The title is the output's name.
+     */
+    protected BookEntryTabModel campfireTab(String tabId, String title, Identifier recipeId) {
+        return this.recipeTab(tabId, title, BookCampfireCookingRecipePageModel.create()
+                .withRecipeId1(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the campfire cooking recipe with the given id, resolved in the book's namespace. The title is the output's name.
+     */
+    protected BookEntryTabModel campfireTab(String tabId, String title, String recipeId) {
+        return this.campfireTab(tabId, title, this.modLoc(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the stonecutting recipe with the given id. The title is the output's name.
+     */
+    protected BookEntryTabModel stonecuttingTab(String tabId, String title, Identifier recipeId) {
+        return this.recipeTab(tabId, title, BookStonecuttingRecipePageModel.create()
+                .withRecipeId1(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the stonecutting recipe with the given id, resolved in the book's namespace. The title is the output's name.
+     */
+    protected BookEntryTabModel stonecuttingTab(String tabId, String title, String recipeId) {
+        return this.stonecuttingTab(tabId, title, this.modLoc(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the smithing recipe with the given id. The title is the output's name.
+     */
+    protected BookEntryTabModel smithingTab(String tabId, String title, Identifier recipeId) {
+        return this.recipeTab(tabId, title, BookSmithingRecipePageModel.create()
+                .withRecipeId1(recipeId));
+    }
+
+    /**
+     * Adds a tab opening the smithing recipe with the given id, resolved in the book's namespace. The title is the output's name.
+     */
+    protected BookEntryTabModel smithingTab(String tabId, String title, String recipeId) {
+        return this.smithingTab(tabId, title, this.modLoc(recipeId));
     }
 
     private BookEntryTabModel addTab(String id, Supplier<BookEntryTabModel> modelSupplier) {
