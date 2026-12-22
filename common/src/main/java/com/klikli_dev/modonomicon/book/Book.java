@@ -119,6 +119,8 @@ public class Book {
     /**
      * The hover message shown for invalid links when {@link #allowOpenBooksWithInvalidLinks} is enabled,
      * as a translation key (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * Literal text supports {@code %s} for the destination and {@code %%} for a percent sign;
+     * other {@code %} sequences are shown as-is.
      * Empty (or blank) means the default {@code Gui.HOVER_LINK_ERROR} message is used.
      * A per-link CommonMark title, if present, takes precedence over this message.
      * This does not make links non-blocking: it is only visible when {@link #allowOpenBooksWithInvalidLinks} is enabled.

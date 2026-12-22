@@ -160,6 +160,7 @@ public abstract class ModonomiconProviderBase {
      * The message is passed as the link's CommonMark title and is only visible when the book allows
      * opening with invalid links; it does not make the link non-blocking. Use a translation key
      * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * Literal text supports {@code %s} for the destination and {@code %%} for a percent sign.
      */
     protected String entryLinkWithInvalidLinkMessage(String text, String category, String entry, String invalidLinkMessage) {
         return this.withInvalidLinkMessage(this.entryLink(text, category, entry), invalidLinkMessage);
@@ -177,6 +178,7 @@ public abstract class ModonomiconProviderBase {
      * The message is passed as the link's CommonMark title and is only visible when the book allows
      * opening with invalid links; it does not make the link non-blocking. Use a translation key
      * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * Literal text supports {@code %s} for the destination and {@code %%} for a percent sign.
      */
     protected String categoryLinkWithInvalidLinkMessage(String text, String category, String invalidLinkMessage) {
         return this.withInvalidLinkMessage(this.categoryLink(text, category), invalidLinkMessage);
@@ -202,6 +204,7 @@ public abstract class ModonomiconProviderBase {
      * The message is passed as the link's CommonMark title and is only visible when the book allows
      * opening with invalid links; it does not make the link non-blocking. Use a translation key
      * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * Literal text supports {@code %s} for the destination and {@code %%} for a percent sign.
      */
     protected String itemLinkWithInvalidLinkMessage(String text, ItemLike item, String invalidLinkMessage) {
         return this.withInvalidLinkMessage(this.itemLink(text, item), invalidLinkMessage);
@@ -219,6 +222,7 @@ public abstract class ModonomiconProviderBase {
      * The message is passed as the link's CommonMark title and is only visible when the book allows
      * opening with invalid links; it does not make the link non-blocking. Use a translation key
      * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * Literal text supports {@code %s} for the destination and {@code %%} for a percent sign.
      */
     protected String commandLinkWithInvalidLinkMessage(String text, String commandId, String invalidLinkMessage) {
         return this.withInvalidLinkMessage(this.commandLink(text, commandId), invalidLinkMessage);

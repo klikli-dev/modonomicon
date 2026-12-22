@@ -516,6 +516,8 @@ public class BookModel {
     /**
      * Sets the hover message shown for invalid links in this book, as a translation key
      * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * Literal text supports {@code %s} for the destination and {@code %%} for a percent sign;
+     * other {@code %} sequences are shown as-is.
      * A per-link CommonMark title, if present, takes precedence over this message.
      * Empty (or blank) leaves the default message in use.
      * This does not make links non-blocking: the message is only visible when
