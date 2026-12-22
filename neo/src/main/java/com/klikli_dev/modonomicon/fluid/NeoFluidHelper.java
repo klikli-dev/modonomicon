@@ -31,8 +31,9 @@ public class NeoFluidHelper implements FluidHelper {
         Fluid fluid = fluidStack.getFluid();
         var fluidState = fluid.defaultFluidState();
         var fluidModel = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluidState);
-        var tintSource = fluidModel.tintSource();
-        int fluidColor = tintSource.color(fluidState.createLegacyBlock());
+        var tintSource = fluidModel.fluidTintSource();
+        //NB: use the stack (not the block state) so that stack data is respected; falls back to untinted (-1) like FluidRenderer
+        int fluidColor = tintSource != null ? tintSource.colorAsStack(fluidStack) : -1;
         return fluidColor | 0xFF000000;
     }
 

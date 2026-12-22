@@ -27,6 +27,13 @@ public class BookEntryParentModel {
     }
 
     /**
+     * Creates a parent that is drawn without a line, e.g. a parent entry in another category.
+     */
+    public static BookEntryParentModel createWithoutLine(Identifier entryId) {
+        return create(entryId).withLineEnabled(false);
+    }
+
+    /**
      * @param ownerEntryId the entry id of the entry that contains this parent information. This is the CHILD not the parent.
      * @param provider a registry / holder lookup provider.
      */

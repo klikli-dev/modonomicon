@@ -64,47 +64,37 @@ jobs:
           echo "neo_exists=$(test -f neo/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-neoforge-${{ steps.get_version.outputs.result }}.jar && echo true || echo false)" >> $GITHUB_OUTPUT
           echo "forge_exists=$(test -f forge/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-forge-${{ steps.get_version.outputs.result }}.jar && echo true || echo false)" >> $GITHUB_OUTPUT
           echo "fabric_exists=$(test -f fabric/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-fabric-${{ steps.get_version.outputs.result }}.jar && echo true || echo false)" >> $GITHUB_OUTPUT
-      - name: Create Neo Release
-        id: create_neo_release
-        if: steps.check_artifacts.outputs.neo_exists == 'true'
+      - name: Collect GitHub Release Artifacts
+        id: release_artifacts
+        run: |
+          MC_VERSION="${{ steps.get_mc_version.outputs.result }}"
+          MOD_VERSION="${{ steps.get_version.outputs.result }}"
+          FILES=""
+          # common is listed once here so its jars are only uploaded once, regardless of how many loaders are built
+          for ENTRY in neo:neoforge forge:forge fabric:fabric common:common; do
+            DIR="${ENTRY%%:*}"
+            NAME="${ENTRY##*:}"
+            for SUFFIX in "" "-sources"; do
+              FILE="$DIR/build/libs/modonomicon-$MC_VERSION-$NAME-$MOD_VERSION$SUFFIX.jar"
+              if [ -f "$FILE" ]; then
+                FILES="${FILES:+$FILES,}$FILE"
+              fi
+            done
+          done
+          echo "Release artifacts: $FILES"
+          echo "files=$FILES" >> $GITHUB_OUTPUT
+      - name: Create GitHub Release
+        id: create_release
+        if: steps.check_artifacts.outputs.neo_exists == 'true' || steps.check_artifacts.outputs.forge_exists == 'true' || steps.check_artifacts.outputs.fabric_exists == 'true'
         uses: ncipollo/release-action@v1
         with:
           allowUpdates: true
           draft: false
-          replacesArtifacts: false
+          replacesArtifacts: true
           name: modonomicon-${{ steps.get_mc_version.outputs.result }}-${{ steps.get_version.outputs.result }}-${{ steps.get_release_type.outputs.result }}
           body: ${{ steps.changelog.outputs.changes }}
           token: ${{ github.token }}
-          #tag: ${{ github.ref }}
-          artifacts: neo/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-neoforge-${{ steps.get_version.outputs.result }}.jar,neo/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-neoforge-${{ steps.get_version.outputs.result }}-slim.jar,neo/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-neoforge-${{ steps.get_version.outputs.result }}-sources.jar,common/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-common-${{ steps.get_version.outputs.result }}.jar,common/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-common-${{ steps.get_version.outputs.result }}-sources.jar
-          artifactContentType: application/java-archive
-      - name: Create Forge Release
-        id: create_forge_release
-        if: steps.check_artifacts.outputs.forge_exists == 'true'
-        uses: ncipollo/release-action@v1
-        with:
-          allowUpdates: true
-          draft: false
-          replacesArtifacts: false
-          name: modonomicon-${{ steps.get_mc_version.outputs.result }}-${{ steps.get_version.outputs.result }}-${{ steps.get_release_type.outputs.result }}
-          body: ${{ steps.changelog.outputs.changes }}
-          token: ${{ github.token }}
-          #tag: ${{ github.ref }}
-          artifacts: forge/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-forge-${{ steps.get_version.outputs.result }}.jar,forge/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-forge-${{ steps.get_version.outputs.result }}-slim.jar,forge/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-forge-${{ steps.get_version.outputs.result }}-sources.jar,common/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-common-${{ steps.get_version.outputs.result }}.jar,common/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-common-${{ steps.get_version.outputs.result }}-sources.jar
-          artifactContentType: application/java-archive
-      - name: Create Fabric Release
-        id: create_fabric_release
-        if: steps.check_artifacts.outputs.fabric_exists == 'true'
-        uses: ncipollo/release-action@v1
-        with:
-          allowUpdates: true
-          draft: false
-          replacesArtifacts: false
-          name: modonomicon-${{ steps.get_mc_version.outputs.result }}-${{ steps.get_version.outputs.result }}-${{ steps.get_release_type.outputs.result }}
-          body: ${{ steps.changelog.outputs.changes }}
-          token: ${{ github.token }}
-          #tag: ${{ github.ref }}
-          artifacts: fabric/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-fabric-${{ steps.get_version.outputs.result }}.jar,fabric/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-fabric-${{ steps.get_version.outputs.result }}-sources.jar,common/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-common-${{ steps.get_version.outputs.result }}.jar,common/build/libs/modonomicon-${{ steps.get_mc_version.outputs.result }}-common-${{ steps.get_version.outputs.result }}-sources.jar
+          artifacts: ${{ steps.release_artifacts.outputs.files }}
           artifactContentType: application/java-archive
       - name: Update mod_version in gradle.properties
         if: ${{ steps.get_release_type.outputs.result != 'test' }}
