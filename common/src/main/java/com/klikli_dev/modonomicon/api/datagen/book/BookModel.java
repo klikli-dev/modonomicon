@@ -125,6 +125,15 @@ public class BookModel {
     protected boolean allowOpenBooksWithInvalidLinks = false;
 
     /**
+     * The hover message shown for invalid links when {@link #allowOpenBooksWithInvalidLinks} is enabled,
+     * as a translation key (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * Empty (or blank) means the default {@code Gui.HOVER_LINK_ERROR} message is used.
+     * A per-link CommonMark title, if present, takes precedence over this message.
+     * This does not make links non-blocking: it is only visible when {@link #allowOpenBooksWithInvalidLinks} is enabled.
+     */
+    protected String invalidLinkMessage = "";
+
+    /**
      * If true, a "Recently Unlocked" button is shown that lists entries sorted by unlock timestamp.
      * Useful for books with many conditional entries. Defaults to true.
      */
@@ -244,6 +253,10 @@ public class BookModel {
         return this.allowOpenBooksWithInvalidLinks;
     }
 
+    public String getInvalidLinkMessage() {
+        return this.invalidLinkMessage;
+    }
+
     public boolean dontGenerateJson() {
         return this.dontGenerateJson;
     }
@@ -280,6 +293,10 @@ public class BookModel {
         json.addProperty("page_display_mode", this.pageDisplayMode.getSerializedName());
 
         json.addProperty("allow_open_book_with_invalid_links", this.allowOpenBooksWithInvalidLinks);
+
+        if (this.invalidLinkMessage != null && !this.invalidLinkMessage.isEmpty()) {
+            json.addProperty("invalid_link_message", this.invalidLinkMessage);
+        }
 
         json.addProperty("show_recently_unlocked", this.showRecentlyUnlocked);
 
@@ -493,6 +510,19 @@ public class BookModel {
      */
     public BookModel withAllowOpenBooksWithInvalidLinks(boolean value) {
         this.allowOpenBooksWithInvalidLinks = value;
+        return this;
+    }
+
+    /**
+     * Sets the hover message shown for invalid links in this book, as a translation key
+     * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * A per-link CommonMark title, if present, takes precedence over this message.
+     * Empty (or blank) leaves the default message in use.
+     * This does not make links non-blocking: the message is only visible when
+     * {@link #withAllowOpenBooksWithInvalidLinks(boolean)} is enabled.
+     */
+    public BookModel withInvalidLinkMessage(String invalidLinkMessage) {
+        this.invalidLinkMessage = invalidLinkMessage;
         return this;
     }
 
