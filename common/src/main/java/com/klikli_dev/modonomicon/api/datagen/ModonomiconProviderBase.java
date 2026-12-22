@@ -11,6 +11,7 @@ import com.klikli_dev.modonomicon.api.datagen.book.condition.BookAndConditionMod
 import com.klikli_dev.modonomicon.api.datagen.book.condition.BookConditionModel;
 import com.klikli_dev.modonomicon.api.datagen.book.condition.BookNotConditionModel;
 import com.klikli_dev.modonomicon.api.datagen.book.condition.BookOrConditionModel;
+import com.klikli_dev.modonomicon.util.MarkdownUtils;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
@@ -230,15 +231,14 @@ public abstract class ModonomiconProviderBase {
 
     /**
      * Appends {@code invalidLinkMessage} as a CommonMark title to a link of the form {@code [text](destination)}.
-     * Null or blank messages leave the link unchanged. Backslashes and double quotes in the message are
+     * Null or blank messages leave the link unchanged. Special characters in the message are
      * escaped so the title round-trips through the CommonMark parser unchanged.
      */
     private String withInvalidLinkMessage(String link, String invalidLinkMessage) {
         if (invalidLinkMessage == null || invalidLinkMessage.isBlank() || !link.endsWith(")")) {
             return link;
         }
-        var escaped = invalidLinkMessage.replace("\\", "\\\\").replace("\"", "\\\"");
-        return link.substring(0, link.length() - 1) + " \"" + escaped + "\")";
+        return MarkdownUtils.withLinkTitle(link, invalidLinkMessage);
     }
 
     /**
