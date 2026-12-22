@@ -24,6 +24,8 @@ import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.TextAlignment;
+import net.minecraft.client.renderer.state.gui.GuiTextRenderState;
+import net.minecraft.util.ARGB;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
@@ -131,10 +133,62 @@ public final class BookTextInteraction {
         float xOffset = x - textX;
         float yOffset = y - textY;
 
-        var styleFinder = new ActiveTextCollector.ClickableStyleFinder(font, (int) pMouseX, (int) pMouseY);
+        var styleFinder = new HoverableStyleFinder(font, (int) pMouseX, (int) pMouseY);
         var parameters = new ActiveTextCollector.Parameters(new Matrix3x2f(pose).translate(xOffset, yOffset));
         styleFinder.accept(TextAlignment.LEFT, textX, textY, parameters, text);
         return styleFinder.result();
+    }
+
+    /**
+     * Like vanilla {@link ActiveTextCollector.ClickableStyleFinder}, but also matches styles that only
+     * carry a hover event. Broken links are rendered with a hover tooltip and no click event, so the
+     * vanilla finder never returns them and their tooltips never show. Click dispatch downstream
+     * ({@code LinkClickDispatcher}) already treats a null click event as unhandled, so returning
+     * hover-only styles does not swallow or misroute clicks.
+     */
+    private static final class HoverableStyleFinder implements ActiveTextCollector {
+        private final Font font;
+        private final int testX;
+        private final int testY;
+        private ActiveTextCollector.Parameters defaultParameters = new ActiveTextCollector.Parameters(new Matrix3x2f());
+        private @Nullable Style result;
+
+        private HoverableStyleFinder(Font font, int testX, int testY) {
+            this.font = font;
+            this.testX = testX;
+            this.testY = testY;
+        }
+
+        @Override
+        public ActiveTextCollector.Parameters defaultParameters() {
+            return this.defaultParameters;
+        }
+
+        @Override
+        public void defaultParameters(ActiveTextCollector.Parameters newParameters) {
+            this.defaultParameters = newParameters;
+        }
+
+        @Override
+        public void accept(TextAlignment alignment, int anchorX, int y, ActiveTextCollector.Parameters parameters, FormattedCharSequence text) {
+            int leftX = alignment.calculateLeft(anchorX, this.font, text);
+            var renderState = new GuiTextRenderState(
+                    this.font, text, parameters.pose(), leftX, y, ARGB.white(parameters.opacity()), 0, true, true, parameters.scissor());
+            ActiveTextCollector.findElementUnderCursor(renderState, this.testX, this.testY, style -> {
+                if (style.getClickEvent() != null || style.getHoverEvent() != null) {
+                    this.result = style;
+                }
+            });
+        }
+
+        @Override
+        public void acceptScrolling(Component message, int centerX, int left, int right, int top, int bottom, ActiveTextCollector.Parameters parameters) {
+            this.defaultScrollingHelper(message, centerX, left, right, top, bottom, this.font.width(message), 9, parameters);
+        }
+
+        @Nullable Style result() {
+            return this.result;
+        }
     }
 
     @Nullable
