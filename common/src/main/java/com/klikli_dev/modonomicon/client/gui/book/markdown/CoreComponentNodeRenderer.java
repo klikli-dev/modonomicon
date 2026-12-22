@@ -13,6 +13,7 @@ import com.klikli_dev.modonomicon.client.gui.book.markdown.internal.renderer.Bul
 import com.klikli_dev.modonomicon.client.gui.book.markdown.internal.renderer.OrderedListHolder;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.ChatFormatting;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -156,7 +157,7 @@ public class CoreComponentNodeRenderer extends AbstractVisitor implements NodeRe
                 this.context.getBook().allowOpenBooksWithInvalidLinks(), blocksOpening, exception);
 
         var currentColor = this.context.getCurrentStyle().getColor();
-        var hoverComponent = Component.translatable(Gui.HOVER_LINK_ERROR, link.getDestination()).withStyle(ChatFormatting.RED);
+        var hoverComponent = this.resolveInvalidLinkHoverComponent(link).withStyle(ChatFormatting.RED);
         this.context.setCurrentStyle(this.context.getCurrentStyle()
                 .withColor(ChatFormatting.RED)
                 .withClickEvent(null)
@@ -170,6 +171,62 @@ public class CoreComponentNodeRenderer extends AbstractVisitor implements NodeRe
                 .withClickEvent(null)
                 .withHoverEvent(null)
         );
+    }
+
+    /**
+     * Builds the hover component for a broken link from the resolved message.
+     * If the message is an existing translation key it is used as one, with the link
+     * destination as the {@code %s} argument. Otherwise it is treated as literal text:
+     * {@code %s} is replaced with the destination and {@code %%} with {@code %}, while
+     * every other {@code %} sequence is left untouched, so e.g. {@code "100% broken: %s"}
+     * shows as-is instead of triggering Minecraft's translatable format fallback.
+     */
+    private MutableComponent resolveInvalidLinkHoverComponent(Link link) {
+        var message = this.resolveInvalidLinkMessage(link);
+        if (Language.getInstance().has(message)) {
+            return Component.translatable(message, link.getDestination());
+        }
+        return Component.literal(this.replaceInvalidLinkPlaceholders(message, link.getDestination()));
+    }
+
+    private String replaceInvalidLinkPlaceholders(String message, String destination) {
+        var result = new StringBuilder(message.length());
+        for (int i = 0; i < message.length(); i++) {
+            var c = message.charAt(i);
+            if (c == '%' && i + 1 < message.length()) {
+                var next = message.charAt(i + 1);
+                if (next == '%') {
+                    result.append('%');
+                    i++;
+                    continue;
+                }
+                if (next == 's') {
+                    result.append(destination);
+                    i++;
+                    continue;
+                }
+            }
+            result.append(c);
+        }
+        return result.toString();
+    }
+
+    /**
+     * Resolves the hover message for a broken link: the link's CommonMark title first,
+     * then the book-wide invalid link message, then the default {@link Gui#HOVER_LINK_ERROR}.
+     * Blank (or null) values count as unset.
+     * This only affects the hover text; blocking behaviour, errors and logging are unchanged.
+     */
+    private String resolveInvalidLinkMessage(Link link) {
+        var perLinkMessage = link.getTitle();
+        if (perLinkMessage != null && !perLinkMessage.isBlank()) {
+            return perLinkMessage;
+        }
+        var bookMessage = this.context.getBook().getInvalidLinkMessage();
+        if (bookMessage != null && !bookMessage.isBlank()) {
+            return bookMessage;
+        }
+        return Gui.HOVER_LINK_ERROR;
     }
 
     @Override

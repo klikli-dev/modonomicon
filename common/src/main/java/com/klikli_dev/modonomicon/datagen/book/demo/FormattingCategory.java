@@ -14,7 +14,9 @@ import com.klikli_dev.modonomicon.book.BookCategoryBackgroundParallaxLayer;
 import com.klikli_dev.modonomicon.datagen.book.demo.formatting.AdvancedFormattingEntry;
 import com.klikli_dev.modonomicon.datagen.book.demo.formatting.AlwaysLockedEntry;
 import com.klikli_dev.modonomicon.datagen.book.demo.formatting.BasicFormattingEntry;
+import com.klikli_dev.modonomicon.datagen.book.demo.formatting.ConditionalLinkEntry;
 import com.klikli_dev.modonomicon.datagen.book.demo.formatting.LinkFormattingEntry;
+import com.klikli_dev.modonomicon.datagen.book.demo.formatting.MissingModEntry;
 import net.minecraft.world.item.Items;
 
 public class FormattingCategory extends CategoryProvider {
@@ -30,6 +32,8 @@ public class FormattingCategory extends CategoryProvider {
         layout.entry(AdvancedFormattingEntry.ID).rightOf(BasicFormattingEntry.ID, 4);
         layout.entry(LinkFormattingEntry.ID).rightOf(AdvancedFormattingEntry.ID, 4).below(1);
         layout.entry(AlwaysLockedEntry.ID).rightOf(LinkFormattingEntry.ID, 6);
+        layout.entry(ConditionalLinkEntry.ID).below(LinkFormattingEntry.ID, 4);
+        layout.entry(MissingModEntry.ID).rightOf(ConditionalLinkEntry.ID, 4);
     }
 
     @Override
@@ -43,6 +47,11 @@ public class FormattingCategory extends CategoryProvider {
                 .withParent(advancedFormattingEntry);
 
         var alwaysLockedEntry = this.add(new AlwaysLockedEntry(this).generate());
+
+        var conditionalLinkEntry = this.add(new ConditionalLinkEntry(this).generate())
+                .withParent(linkFormattingEntry);
+
+        this.add(new MissingModEntry(this).generate());
     }
 
     @Override

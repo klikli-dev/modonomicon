@@ -68,5 +68,8 @@
   },
   {
     "id": "modonomicon:generated/demo/facts/entry_viewed_once/formatting_advanced"
+  },
+  {
+    "id": "modonomicon:generated/demo/facts/entry_viewed_once/formatting_link"
   }
 ]

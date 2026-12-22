@@ -77,8 +77,10 @@ public class LinkFormattingEntry extends EntryProvider {
         this.pageTitle("Invalid Link");
         this.pageText("""
                 {0}
+                {1}
                 """,
-                this.entryLink("This is an invalid link.", "a_cat", "an_entry")
+                this.entryLink("This is an invalid link.", "a_cat", "an_entry"),
+                this.entryLinkWithInvalidLinkMessage("This invalid link has a custom message.", "a_cat", "another_missing_entry", "Custom invalid link: %s")
         );
     }
 
