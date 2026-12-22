@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.1.2-2.27.0] - 2026-12-22
+### :sparkles: New Features
+- [`8361c60`](https://github.com/klikli-dev/modonomicon/commit/8361c60dd40a53e55ac988cd16c34a4deaf5b0cb) - custom invalid link messages *(PR [#448](https://github.com/klikli-dev/modonomicon/pull/448) by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.1.2-2.26.0] - 2026-12-18
 ### :sparkles: New Features
 - [`ce5750c`](https://github.com/klikli-dev/modonomicon/commit/ce5750c3994fe8ee665ea82f6cac289e928cd316) - **datagen**: add text page, recipe tab and stage condition helpers to entry providers *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2563,3 +2568,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.1.2-2.25.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.24.1...release/v26.1.2-2.25.0
 [release/v26.1.2-2.25.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.25.0...release/v26.1.2-2.25.1
 [release/v26.1.2-2.26.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.25.1...release/v26.1.2-2.26.0
+[release/v26.1.2-2.27.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.1.2-2.26.0...release/v26.1.2-2.27.0
