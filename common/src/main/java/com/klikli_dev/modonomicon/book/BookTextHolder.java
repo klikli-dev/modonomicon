@@ -6,9 +6,9 @@
 
 package com.klikli_dev.modonomicon.book;
 
+import com.klikli_dev.modonomicon.util.TranslationUtils;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -43,7 +43,9 @@ public class BookTextHolder {
     }
 
     public String getString() {
-        return this.hasComponent() ? this.component.getString() : I18n.get(this.string);
+        //Markdown page/title/description text is resolved raw: I18n.get would run String.format
+        //on it and turn any '%' (e.g. a %s in a link title) into "Format error: ...".
+        return this.hasComponent() ? this.component.getString() : TranslationUtils.resolveRaw(this.string);
     }
 
     /**
