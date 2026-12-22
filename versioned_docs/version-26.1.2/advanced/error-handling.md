@@ -80,3 +80,7 @@ Search log files for `BookErrorManager.error() called for book` to find any erro
 The error screen for the above error message would look like this:
 
 ![Error Screen](/img/docs/advanced/error-handling/error-window.png)
+
+### Custom Invalid Link Messages
+
+Custom hover messages for invalid links (per-link markdown titles or the book-wide `invalid_link_message`, see [Custom Messages for Invalid Links](../basics/formatting.md#custom-messages-for-invalid-links)) only change the hover text when `allow_open_book_with_invalid_links` is `true`. Invalid links are still logged, and without that flag they still prevent the book from opening.

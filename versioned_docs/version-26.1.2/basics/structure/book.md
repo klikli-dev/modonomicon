@@ -145,6 +145,19 @@ Instead, the broken link is rendered in red with a tooltip explaining that it is
 
 This is mainly useful when translations may temporarily reference outdated entry ids.
 
+The tooltip can be customised with `invalid_link_message` (see below), or per link with a markdown link title (see [Custom Messages for Invalid Links](../formatting.md#custom-messages-for-invalid-links)).
+
+### **invalid_link_message** (String, _optional_)
+
+Default value: empty string.
+
+The hover message shown for invalid links when `allow_open_book_with_invalid_links` is `true`.
+An empty (or blank) value uses the built-in message.
+The message can be a translation key or literal text; `%s` is replaced with the link target. In `book.json`, `%%` becomes a literal `%` and every other `%` sequence is shown as-is (e.g. `100% broken: %s` works). Per-link titles in page text are resolved differently — see [Custom Messages for Invalid Links](../formatting.md#custom-messages-for-invalid-links).
+A per-link markdown link title takes precedence over this book-wide message.
+
+Datagen: `BookModel#withInvalidLinkMessage(String)`.
+
 ### **show_recently_unlocked** (Boolean, _optional_)
 
 Default value: `true`.
