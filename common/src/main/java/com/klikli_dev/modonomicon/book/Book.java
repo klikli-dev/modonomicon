@@ -117,6 +117,17 @@ public class Book {
     protected boolean allowOpenBooksWithInvalidLinks;
 
     /**
+     * The hover message shown for invalid links when {@link #allowOpenBooksWithInvalidLinks} is enabled,
+     * as a translation key (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * Literal text supports {@code %s} for the destination and {@code %%} for a percent sign;
+     * other {@code %} sequences are shown as-is.
+     * Empty (or blank) means the default {@code Gui.HOVER_LINK_ERROR} message is used.
+     * A per-link CommonMark title, if present, takes precedence over this message.
+     * This does not make links non-blocking: it is only visible when {@link #allowOpenBooksWithInvalidLinks} is enabled.
+     */
+    protected String invalidLinkMessage;
+
+    /**
      * If true, a "Recently Unlocked" button is shown that lists entries sorted by unlock timestamp.
      * Useful for books with many conditional entries. Defaults to true.
      */
@@ -135,7 +146,7 @@ public class Book {
 
     public Book(Identifier id, String name, BookTextHolder description, String tooltip, Identifier model, BookDisplayMode displayMode, boolean generateBookItem,
                 @Nullable Identifier customBookItem, String creativeTab, Identifier font, Identifier turnPageSound, Identifier leafletEntry,
-                PageDisplayMode pageDisplayMode, boolean allowOpenBooksWithInvalidLinks, boolean showRecentlyUnlocked,
+                PageDisplayMode pageDisplayMode, boolean allowOpenBooksWithInvalidLinks, String invalidLinkMessage, boolean showRecentlyUnlocked,
                 boolean defaultAutoScale, boolean defaultAllowPageSplit,
                 BookThemeData themeData, @Nullable ItemStackTemplate associatedItemBadge,
                 @Nullable BookLockedCategoryDisplay lockedCategoryDisplay, ScholarshipDisplay defaultScholarshipDisplay,
@@ -160,6 +171,7 @@ public class Book {
         this.pageDisplayMode = pageDisplayMode;
 
         this.allowOpenBooksWithInvalidLinks = allowOpenBooksWithInvalidLinks;
+        this.invalidLinkMessage = invalidLinkMessage;
 
         this.showRecentlyUnlocked = showRecentlyUnlocked;
 
@@ -200,6 +212,8 @@ public class Book {
 
         var allowOpenBooksWithInvalidLinks = GsonHelper.getAsBoolean(json, "allow_open_book_with_invalid_links", false);
 
+        var invalidLinkMessage = GsonHelper.getAsString(json, "invalid_link_message", "");
+
         var showRecentlyUnlocked = GsonHelper.getAsBoolean(json, "show_recently_unlocked", true);
 
         var defaultAutoScale = GsonHelper.getAsBoolean(json, "default_auto_scale", true);
@@ -228,7 +242,7 @@ public class Book {
         }
 
         return new Book(id, name, description, tooltip, model, displayMode, generateBookItem, customBookItem, creativeTab, font,
-                turnPageSound, leafletEntry, pageDisplayMode, allowOpenBooksWithInvalidLinks, showRecentlyUnlocked, defaultAutoScale, defaultAllowPageSplit, themeData, associatedItemBadge, lockedCategoryDisplay, defaultScholarshipDisplay, defaultScholarshipTooltip);
+                turnPageSound, leafletEntry, pageDisplayMode, allowOpenBooksWithInvalidLinks, invalidLinkMessage, showRecentlyUnlocked, defaultAutoScale, defaultAllowPageSplit, themeData, associatedItemBadge, lockedCategoryDisplay, defaultScholarshipDisplay, defaultScholarshipTooltip);
     }
 
 
@@ -253,6 +267,8 @@ public class Book {
 
         var allowOpenBooksWithInvalidLinks = buffer.readBoolean();
 
+        var invalidLinkMessage = buffer.readUtf();
+
         var showRecentlyUnlocked = buffer.readBoolean();
 
         var defaultAutoScale = buffer.readBoolean();
@@ -265,7 +281,7 @@ public class Book {
         var defaultScholarshipDisplay = buffer.readEnum(ScholarshipDisplay.class);
         var defaultScholarshipTooltip = ByteBufCodecs.optional(ScholarshipTooltip.STREAM_CODEC).decode(buffer).orElse(null);
         var book = new Book(id, name, description, tooltip, model, displayMode, generateBookItem, customBookItem, creativeTab, font,
-                turnPageSound, leafletEntry, pageDisplayMode, allowOpenBooksWithInvalidLinks, showRecentlyUnlocked, defaultAutoScale, defaultAllowPageSplit, themeData, associatedItemBadge, lockedCategoryDisplay, defaultScholarshipDisplay, defaultScholarshipTooltip);
+                turnPageSound, leafletEntry, pageDisplayMode, allowOpenBooksWithInvalidLinks, invalidLinkMessage, showRecentlyUnlocked, defaultAutoScale, defaultAllowPageSplit, themeData, associatedItemBadge, lockedCategoryDisplay, defaultScholarshipDisplay, defaultScholarshipTooltip);
 
         book.textMacros().putAll(textMacros);
 
@@ -354,6 +370,7 @@ public class Book {
         buffer.writeByte(this.pageDisplayMode.ordinal());
 
         buffer.writeBoolean(this.allowOpenBooksWithInvalidLinks);
+        buffer.writeUtf(this.invalidLinkMessage == null ? "" : this.invalidLinkMessage);
         buffer.writeBoolean(this.showRecentlyUnlocked);
         buffer.writeBoolean(this.defaultAutoScale);
         buffer.writeBoolean(this.defaultAllowPageSplit);
@@ -498,6 +515,14 @@ public class Book {
 
     public boolean allowOpenBooksWithInvalidLinks() {
         return this.allowOpenBooksWithInvalidLinks;
+    }
+
+    /**
+     * The book-wide hover message for invalid links, or an empty/blank string to use the default.
+     * Only visible when {@link #allowOpenBooksWithInvalidLinks()} is enabled.
+     */
+    public String getInvalidLinkMessage() {
+        return this.invalidLinkMessage;
     }
 
     public boolean showRecentlyUnlocked() {

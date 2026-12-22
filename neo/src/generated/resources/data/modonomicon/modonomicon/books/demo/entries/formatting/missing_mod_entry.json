@@ -1,0 +1,34 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/circle_gold",
+    "width": 26
+  },
+  "category": "modonomicon:formatting",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "book.modonomicon.demo.formatting.missing_mod_entry.description",
+  "icon": {
+    "id": "minecraft:barrier"
+  },
+  "id": "modonomicon:formatting/missing_mod_entry",
+  "load_condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "nonexistent_mod",
+    "tooltip": {
+      "translate": "tooltip.modonomicon.condition.mod_loaded",
+      "with": [
+        "nonexistent_mod"
+      ]
+    }
+  },
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
+  "name": "book.modonomicon.demo.formatting.missing_mod_entry.name",
+  "sort_number": 5,
+  "x": 4,
+  "y": 4
+}

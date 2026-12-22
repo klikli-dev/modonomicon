@@ -1,0 +1,38 @@
+{
+  "type": "modonomicon:content",
+  "background": {
+    "height": 26,
+    "sprite": "modonomicon:modonomicon/themes/default/node/entry_backgrounds/circle_gold",
+    "width": 26
+  },
+  "category": "modonomicon:formatting",
+  "condition": {
+    "type": "modonomicon:research_node_unlocked",
+    "node_id": "modonomicon:generated/demo/nodes/entry_viewed_once/formatting_conditional_link",
+    "tooltip": {
+      "translate": "tooltip.modonomicon.condition.entry_unlocked",
+      "with": [
+        {
+          "translate": "book.modonomicon.demo.formatting.conditional_link.name"
+        }
+      ]
+    }
+  },
+  "description": "book.modonomicon.demo.formatting.conditional_link.description",
+  "icon": {
+    "id": "minecraft:book"
+  },
+  "id": "modonomicon:formatting/conditional_link",
+  "marker_condition": {
+    "type": "modonomicon:none"
+  },
+  "name": "book.modonomicon.demo.formatting.conditional_link.name",
+  "parents": [
+    {
+      "entry": "modonomicon:formatting/link"
+    }
+  ],
+  "sort_number": 4,
+  "x": 0,
+  "y": 4
+}

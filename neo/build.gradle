@@ -78,7 +78,7 @@ dependencies {
 
     //REI
     compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
-    localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
+    //localRuntime "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
 
 //    implementation "vazkii.patchouli:Patchouli:${minecraft_version}-${patchouli_version}-FORGE"
 
