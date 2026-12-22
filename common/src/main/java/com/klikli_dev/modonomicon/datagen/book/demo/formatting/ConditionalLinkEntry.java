@@ -35,8 +35,8 @@ public class ConditionalLinkEntry extends EntryProvider {
 
                 {1}
 
-                Hover over the link to see the custom message. The message is supplied as the link's
-                CommonMark title and is only shown for invalid links; it does not make the link non-blocking.
+                Hover over the link to see the custom message. The message is supplied as the
+                CommonMark title of the link and is only shown for invalid links; it does not make the link non-blocking.
                 """,
                 MissingModEntry.MISSING_MOD_ID,
                 this.entryLinkWithInvalidLinkMessage(
