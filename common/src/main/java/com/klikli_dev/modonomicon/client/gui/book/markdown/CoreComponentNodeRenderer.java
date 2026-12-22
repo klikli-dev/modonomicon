@@ -156,7 +156,7 @@ public class CoreComponentNodeRenderer extends AbstractVisitor implements NodeRe
                 this.context.getBook().allowOpenBooksWithInvalidLinks(), blocksOpening, exception);
 
         var currentColor = this.context.getCurrentStyle().getColor();
-        var hoverComponent = Component.translatable(Gui.HOVER_LINK_ERROR, link.getDestination()).withStyle(ChatFormatting.RED);
+        var hoverComponent = Component.translatable(this.resolveInvalidLinkMessage(link), link.getDestination()).withStyle(ChatFormatting.RED);
         this.context.setCurrentStyle(this.context.getCurrentStyle()
                 .withColor(ChatFormatting.RED)
                 .withClickEvent(null)
@@ -170,6 +170,27 @@ public class CoreComponentNodeRenderer extends AbstractVisitor implements NodeRe
                 .withClickEvent(null)
                 .withHoverEvent(null)
         );
+    }
+
+    /**
+     * Resolves the hover message for a broken link: the link's CommonMark title first,
+     * then the book-wide invalid link message, then the default {@link Gui#HOVER_LINK_ERROR}.
+     * Blank (or null) values count as unset. The result is used as a translation key
+     * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * A malformed {@code %} in the message does not crash rendering: Minecraft's
+     * translatable handling falls back to showing the message as-is.
+     * This only affects the hover text; blocking behaviour, errors and logging are unchanged.
+     */
+    private String resolveInvalidLinkMessage(Link link) {
+        var perLinkMessage = link.getTitle();
+        if (perLinkMessage != null && !perLinkMessage.isBlank()) {
+            return perLinkMessage;
+        }
+        var bookMessage = this.context.getBook().getInvalidLinkMessage();
+        if (bookMessage != null && !bookMessage.isBlank()) {
+            return bookMessage;
+        }
+        return Gui.HOVER_LINK_ERROR;
     }
 
     @Override
