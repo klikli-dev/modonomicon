@@ -156,10 +156,30 @@ public abstract class ModonomiconProviderBase {
     }
 
     /**
+     * Create a link to an entry in the same book, with a custom hover message shown if the link is invalid.
+     * The message is passed as the link's CommonMark title and is only visible when the book allows
+     * opening with invalid links; it does not make the link non-blocking. Use a translation key
+     * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     */
+    protected String entryLinkWithInvalidLinkMessage(String text, String category, String entry, String invalidLinkMessage) {
+        return this.withInvalidLinkMessage(this.entryLink(text, category, entry), invalidLinkMessage);
+    }
+
+    /**
      * Create a link to a category in the same book.
      */
     protected String categoryLink(String text, String category) {
         return this.format("[{0}](category://{1}/{2})", text, this.modLoc(this.context().bookId()), category);
+    }
+
+    /**
+     * Create a link to a category in the same book, with a custom hover message shown if the link is invalid.
+     * The message is passed as the link's CommonMark title and is only visible when the book allows
+     * opening with invalid links; it does not make the link non-blocking. Use a translation key
+     * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     */
+    protected String categoryLinkWithInvalidLinkMessage(String text, String category, String invalidLinkMessage) {
+        return this.withInvalidLinkMessage(this.categoryLink(text, category), invalidLinkMessage);
     }
 
     /**
@@ -178,10 +198,43 @@ public abstract class ModonomiconProviderBase {
     }
 
     /**
+     * Create an item link, with a custom hover message shown if the link is invalid.
+     * The message is passed as the link's CommonMark title and is only visible when the book allows
+     * opening with invalid links; it does not make the link non-blocking. Use a translation key
+     * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     */
+    protected String itemLinkWithInvalidLinkMessage(String text, ItemLike item, String invalidLinkMessage) {
+        return this.withInvalidLinkMessage(this.itemLink(text, item), invalidLinkMessage);
+    }
+
+    /**
      * Create a command link for the command with the given id.
      */
     protected String commandLink(String text, String commandId) {
         return this.format("[{0}](command://{1}/{2})", text, this.modLoc(this.context().bookId()), this.modLoc(commandId));
+    }
+
+    /**
+     * Create a command link, with a custom hover message shown if the link is invalid.
+     * The message is passed as the link's CommonMark title and is only visible when the book allows
+     * opening with invalid links; it does not make the link non-blocking. Use a translation key
+     * (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     */
+    protected String commandLinkWithInvalidLinkMessage(String text, String commandId, String invalidLinkMessage) {
+        return this.withInvalidLinkMessage(this.commandLink(text, commandId), invalidLinkMessage);
+    }
+
+    /**
+     * Appends {@code invalidLinkMessage} as a CommonMark title to a link of the form {@code [text](destination)}.
+     * Null or blank messages leave the link unchanged. Backslashes and double quotes in the message are
+     * escaped so the title round-trips through the CommonMark parser unchanged.
+     */
+    private String withInvalidLinkMessage(String link, String invalidLinkMessage) {
+        if (invalidLinkMessage == null || invalidLinkMessage.isBlank() || !link.endsWith(")")) {
+            return link;
+        }
+        var escaped = invalidLinkMessage.replace("\\", "\\\\").replace("\"", "\\\"");
+        return link.substring(0, link.length() - 1) + " \"" + escaped + "\")";
     }
 
     /**
