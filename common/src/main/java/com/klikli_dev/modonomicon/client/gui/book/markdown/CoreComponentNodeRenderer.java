@@ -181,7 +181,7 @@ public class CoreComponentNodeRenderer extends AbstractVisitor implements NodeRe
      * every other {@code %} sequence is left untouched, so e.g. {@code "100% broken: %s"}
      * shows as-is instead of triggering Minecraft's translatable format fallback.
      */
-    private Component resolveInvalidLinkHoverComponent(Link link) {
+    private MutableComponent resolveInvalidLinkHoverComponent(Link link) {
         var message = this.resolveInvalidLinkMessage(link);
         if (Language.getInstance().has(message)) {
             return Component.translatable(message, link.getDestination());
