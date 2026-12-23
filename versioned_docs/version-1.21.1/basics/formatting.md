@@ -230,6 +230,35 @@ The `<patchouli_book_id>` will include the mod id, the `<entry_id>` will not.
 
 ::: 
 
+### Custom Messages for Invalid Links
+
+When [`allow_open_book_with_invalid_links`](./structure/book.md#allow_open_book_with_invalid_links-boolean-optional) is `true`, a broken link is rendered in red and shows a hover message. That message can be customised per link with the standard markdown link title:
+
+```markdown
+[text](entry://my_mod:my_book/my_cat/my_entry "Requires the Foo feature to be enabled.")
+```
+
+The title has no effect on valid links. It works for modonomicon link types that can fail to resolve, e.g. book, category, entry, item and command links.
+
+Double quotes inside the title are escaped as `\"` (in lang JSON the quotes additionally need JSON escaping).
+
+The message can be a translation key or literal text; `%s` is replaced with the link target. How `%` sequences are treated depends on where the message is written:
+
+- **In page text** (a lang value, including a per-link link title): page text is resolved without `String.format`, so `%%` collapses to a single `%`, `%n` becomes a newline, and every other `%` sequence is kept as written. A `%s` in a link title therefore reaches the hover message intact and is substituted with the link target, and a stray `%` (e.g. `100%`) is shown as written. Write `%s` directly — writing `%%s` in page text collapses to `%s` and is substituted too.
+- **In `book.json`** (the book-wide `invalid_link_message`): the message is not resolved as page text. At hover time `%s` is replaced with the link target, `%%` becomes a literal `%`, and every other `%` sequence is shown as-is — so `100% broken: %s` works, and use `%%` for a literal percent sign.
+
+Priority is per-link message, then the book-wide [`invalid_link_message`](./structure/book.md#invalid_link_message-string-optional), then the built-in message.
+
+Datagen helpers that handle the markdown escaping:
+
+- `entryLinkWithInvalidLinkMessage(text, category, entry, message)`
+- `categoryLinkWithInvalidLinkMessage(text, category, message)`
+- `itemLinkWithInvalidLinkMessage(text, item, message)`
+- `commandLinkWithInvalidLinkMessage(text, commandId, message)`
+
+This is mainly useful for links to entries that may not be loaded, e.g. through a `load_condition` on `mod_loaded`.
+
+The message only changes the hover text: without `allow_open_book_with_invalid_links`, an invalid link still prevents the book from opening, and errors are still logged.
 
 ## Non-Standard Markdown
 
