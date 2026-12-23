@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v1.21.1-1.124.0] - 2026-12-23
+### :sparkles: New Features
+- [`d1166e0`](https://github.com/klikli-dev/modonomicon/commit/d1166e0a289edb496d88a041e7024b7f45f68b46) - custom invalid link messages *(PR [#448](https://github.com/klikli-dev/modonomicon/pull/448) by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v1.21.1-1.123.4] - 2026-12-18
 ### :bug: Bug Fixes
 - [`16f64fa`](https://github.com/klikli-dev/modonomicon/commit/16f64fa0282103dd70c369153b90ac4314d0e9c3) - **fabric**: replace @Redirect with @WrapOperation in MixinGameRenderer to fix crash on older Fabric Loader *(PR [#447](https://github.com/klikli-dev/modonomicon/pull/447) by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2499,3 +2504,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v1.21.1-1.123.2]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.1...release/v1.21.1-1.123.2
 [release/v1.21.1-1.123.3]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.2...release/v1.21.1-1.123.3
 [release/v1.21.1-1.123.4]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.3...release/v1.21.1-1.123.4
+[release/v1.21.1-1.124.0]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.4...release/v1.21.1-1.124.0
