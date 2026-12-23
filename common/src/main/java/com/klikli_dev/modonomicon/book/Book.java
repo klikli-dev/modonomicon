@@ -111,6 +111,17 @@ public class Book {
     protected boolean allowOpenBooksWithInvalidLinks;
 
     /**
+     * The hover message shown for invalid links when {@link #allowOpenBooksWithInvalidLinks} is enabled,
+     * as a translation key (optionally with a {@code %s} placeholder for the link destination) or literal text.
+     * Literal text supports {@code %s} for the destination and {@code %%} for a percent sign;
+     * other {@code %} sequences are shown as-is.
+     * Empty (or blank) means the default {@code Gui.HOVER_BOOK_LINK_ERROR} message is used.
+     * A per-link CommonMark title, if present, takes precedence over this message.
+     * This does not make links non-blocking: it is only visible when {@link #allowOpenBooksWithInvalidLinks} is enabled.
+     */
+    protected String invalidLinkMessage;
+
+    /**
      * A map of macros. This is filled automatically based on LoaderRegistry#dynamicTextMacroLoaders, not loaded from JSON.
      */
     protected final Map<String, String> textMacros = Object2ObjectMaps.synchronize(new Object2ObjectOpenHashMap<>());
@@ -127,7 +138,7 @@ public class Book {
                 ResourceLocation bookContentTexture, ResourceLocation craftingTexture, ResourceLocation turnPageSound,
                 int defaultTitleColor, int defaultTextColor, float categoryButtonIconScale, boolean autoAddReadConditions, int bookTextOffsetX, int bookTextOffsetY, int bookTextOffsetWidth, int bookTextOffsetHeight,
                 int categoryButtonXOffset, int categoryButtonYOffset, int searchButtonXOffset, int searchButtonYOffset, int readAllButtonYOffset, ResourceLocation leafletEntry,
-                PageDisplayMode pageDisplayMode, ResourceLocation singlePageTexture, boolean allowOpenBooksWithInvalidLinks) {
+                PageDisplayMode pageDisplayMode, ResourceLocation singlePageTexture, boolean allowOpenBooksWithInvalidLinks, String invalidLinkMessage) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -171,6 +182,7 @@ public class Book {
         this.singlePageTexture = singlePageTexture;
 
         this.allowOpenBooksWithInvalidLinks = allowOpenBooksWithInvalidLinks;
+        this.invalidLinkMessage = invalidLinkMessage;
     }
 
     public static Book fromJson(ResourceLocation id, JsonObject json, HolderLookup.Provider provider) {
@@ -238,10 +250,12 @@ public class Book {
 
         var allowOpenBooksWithInvalidLinks = GsonHelper.getAsBoolean(json, "allow_open_book_with_invalid_links", false);
 
+        var invalidLinkMessage = GsonHelper.getAsString(json, "invalid_link_message", "");
+
         return new Book(id, name, description, tooltip, model, displayMode, generateBookItem, customBookItem, creativeTab, font, bookOverviewTexture,
                 frameTexture, topFrameOverlay, bottomFrameOverlay, leftFrameOverlay, rightFrameOverlay,
                 bookContentTexture, craftingTexture, turnPageSound, defaultTitleColor, defaultTextColor, categoryButtonIconScale, autoAddReadConditions, bookTextOffsetX, bookTextOffsetY, bookTextOffsetWidth, bookTextOffsetHeight,
-                categoryButtonXOffset, categoryButtonYOffset, searchButtonXOffset, searchButtonYOffset, readAllButtonYOffset, leafletEntry, pageDisplayMode, singlePageTexture, allowOpenBooksWithInvalidLinks);
+                categoryButtonXOffset, categoryButtonYOffset, searchButtonXOffset, searchButtonYOffset, readAllButtonYOffset, leafletEntry, pageDisplayMode, singlePageTexture, allowOpenBooksWithInvalidLinks, invalidLinkMessage);
     }
 
 
@@ -292,12 +306,13 @@ public class Book {
         var singlePageTexture = buffer.readResourceLocation();
 
         var allowOpenBooksWithInvalidLinks = buffer.readBoolean();
+        var invalidLinkMessage = buffer.readUtf();
 
         var textMacros = buffer.readMap((b) -> b.readUtf(), (b) -> b.readUtf()); //necessary because using lambda causes ambiguous reference in Neo with their IFriendlyByteBufExtension#readMap
         var book = new Book(id, name, description, tooltip, model, displayMode, generateBookItem, customBookItem, creativeTab, font, bookOverviewTexture,
                 frameTexture, topFrameOverlay, bottomFrameOverlay, leftFrameOverlay, rightFrameOverlay,
                 bookContentTexture, craftingTexture, turnPageSound, defaultTitleColor, defaultTextColor, categoryButtonIconScale, autoAddReadConditions, bookTextOffsetX, bookTextOffsetY, bookTextOffsetWidth, bookTextOffsetHeight,
-                categoryButtonXOffset, categoryButtonYOffset, searchButtonXOffset, searchButtonYOffset, readAllButtonYOffset, leafletEntry, pageDisplayMode, singlePageTexture, allowOpenBooksWithInvalidLinks);
+                categoryButtonXOffset, categoryButtonYOffset, searchButtonXOffset, searchButtonYOffset, readAllButtonYOffset, leafletEntry, pageDisplayMode, singlePageTexture, allowOpenBooksWithInvalidLinks, invalidLinkMessage);
 
         book.textMacros().putAll(textMacros);
 
@@ -412,6 +427,7 @@ public class Book {
         buffer.writeResourceLocation(this.singlePageTexture);
 
         buffer.writeBoolean(this.allowOpenBooksWithInvalidLinks);
+        buffer.writeUtf(this.invalidLinkMessage == null ? "" : this.invalidLinkMessage);
         buffer.writeMap(this.textMacros, (b, v) -> b.writeUtf(v), (b, v) -> b.writeUtf(v));  //necessary because using lambda causes ambiguous reference in Neo with their IFriendlyByteBufExtension#writeMap
     }
 
@@ -614,5 +630,13 @@ public class Book {
 
     public boolean allowOpenBooksWithInvalidLinks() {
         return this.allowOpenBooksWithInvalidLinks;
+    }
+
+    /**
+     * The book-wide hover message for invalid links, or an empty/blank string to use the default.
+     * Only visible when {@link #allowOpenBooksWithInvalidLinks()} is enabled.
+     */
+    public String getInvalidLinkMessage() {
+        return this.invalidLinkMessage;
     }
 }

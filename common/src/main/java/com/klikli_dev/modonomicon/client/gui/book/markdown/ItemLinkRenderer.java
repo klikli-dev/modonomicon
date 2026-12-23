@@ -59,6 +59,10 @@ public class ItemLinkRenderer implements LinkRenderer {
                 var itemInput = new ItemInput(itemResult.item(), itemResult.components());
                 itemStack = itemInput.createItemStack(1, false);
             } catch (Exception e) {
+                if (context.getBook().allowOpenBooksWithInvalidLinks()) {
+                    //let the shared broken link handling in CoreComponentNodeRenderer log and render it
+                    throw new IllegalArgumentException("Failed to parse item link: " + link.getDestination(), e);
+                }
                 BookErrorManager.get().error("Failed to parse item link.", e);
             }
 

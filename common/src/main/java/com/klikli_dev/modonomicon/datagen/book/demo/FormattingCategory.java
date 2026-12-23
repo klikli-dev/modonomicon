@@ -11,7 +11,9 @@ import com.klikli_dev.modonomicon.api.datagen.book.BookIconModel;
 import com.klikli_dev.modonomicon.datagen.book.demo.formatting.AdvancedFormattingEntry;
 import com.klikli_dev.modonomicon.datagen.book.demo.formatting.AlwaysLockedEntry;
 import com.klikli_dev.modonomicon.datagen.book.demo.formatting.BasicFormattingEntry;
+import com.klikli_dev.modonomicon.datagen.book.demo.formatting.ConditionalLinkEntry;
 import com.klikli_dev.modonomicon.datagen.book.demo.formatting.LinkFormattingEntry;
+import com.klikli_dev.modonomicon.datagen.book.demo.formatting.MissingModEntry;
 import net.minecraft.world.item.Items;
 
 public class FormattingCategory extends CategoryProvider {
@@ -27,8 +29,8 @@ public class FormattingCategory extends CategoryProvider {
                 "_____________________",
                 "__b___a______________",
                 "__________l_____x____",
-                "_____________________",
-                "_____________________"
+                "______________m______",
+                "__________c__________"
         };
     }
 
@@ -43,6 +45,11 @@ public class FormattingCategory extends CategoryProvider {
                 .withParent(advancedFormattingEntry);
 
         var alwaysLockedEntry = this.add(new AlwaysLockedEntry(this).generate('x'));
+
+        this.add(new ConditionalLinkEntry(this).generate('c'))
+                .withParent(linkFormattingEntry);
+
+        this.add(new MissingModEntry(this).generate('m'));
     }
 
     @Override

@@ -1,0 +1,32 @@
+{
+  "background_u_index": 0,
+  "background_v_index": 2,
+  "category": "formatting",
+  "description": "book.modonomicon.demo.formatting.missing_mod_entry.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "minecraft:barrier"
+  },
+  "load_condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "nonexistent_mod"
+  },
+  "name": "book.modonomicon.demo.formatting.missing_mod_entry.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.modonomicon.demo.formatting.missing_mod_entry.page1.text",
+      "title": "book.modonomicon.demo.formatting.missing_mod_entry.page1.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 5,
+  "x": 4,
+  "y": 1
+}

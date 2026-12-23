@@ -6,7 +6,7 @@
 
 package com.klikli_dev.modonomicon.book;
 
-import net.minecraft.client.resources.language.I18n;
+import com.klikli_dev.modonomicon.util.TranslationUtils;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -40,7 +40,9 @@ public class BookTextHolder {
     }
 
     public String getString() {
-        return this.hasComponent() ? this.component.getString() : I18n.get(this.string);
+        //Markdown page/title/description text is resolved raw: I18n.get would run String.format
+        //on it and turn any '%' (e.g. a %s in a link title) into "Format error: ...".
+        return this.hasComponent() ? this.component.getString() : TranslationUtils.resolveRaw(this.string);
     }
 
     /**
