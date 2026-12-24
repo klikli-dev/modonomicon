@@ -134,8 +134,13 @@ public class BookBookmarksScreen extends BookPaginatedScreen {
         this.entryButtons.clear();
         this.visibleEntries.clear();
 
-        //here we could do some filtering like on the search screen
-        this.visibleEntries.addAll(this.allEntries);
+        //skip bookmarks whose entry no longer exists (e.g. removed or renamed by a book update).
+        //we do not prune the saved bookmarks here: a failed book load or a temporarily missing entry must not destroy player data.
+        for (BookAddress address : this.allEntries) {
+            if (address.entryId() != null && this.getBook().getEntry(address.entryId()) != null) {
+                this.visibleEntries.add(address);
+            }
+        }
 
         this.maxOpenPagesIndex = 1;
         int count = this.visibleEntries.size();
