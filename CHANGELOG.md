@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v1.21.1-1.124.1] - 2026-12-24
+### :bug: Bug Fixes
+- [`51a413a`](https://github.com/klikli-dev/modonomicon/commit/51a413a4f69eb36b8715599bb4e3f7065d0ec4d2) - prevent crash when opening bookmarks for removed entries *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v1.21.1-1.124.0] - 2026-12-23
 ### :sparkles: New Features
 - [`d1166e0`](https://github.com/klikli-dev/modonomicon/commit/d1166e0a289edb496d88a041e7024b7f45f68b46) - custom invalid link messages *(PR [#448](https://github.com/klikli-dev/modonomicon/pull/448) by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2505,3 +2510,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v1.21.1-1.123.3]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.2...release/v1.21.1-1.123.3
 [release/v1.21.1-1.123.4]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.3...release/v1.21.1-1.123.4
 [release/v1.21.1-1.124.0]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.123.4...release/v1.21.1-1.124.0
+[release/v1.21.1-1.124.1]: https://github.com/klikli-dev/modonomicon/compare/release/v1.21.1-1.124.0...release/v1.21.1-1.124.1
