@@ -75,7 +75,11 @@ public class BookBookmarksScreen extends BookPaginatedListScreen<BookAddress> {
     @Override
     protected List<BookAddress> computeAllEntries() {
         //get bookmarks in original order (as player added them)
-        return BookVisualStateManager.get().getBookmarksFor(this.minecraft.player, this.getBook());
+        //skip bookmarks whose entry no longer exists (e.g. removed or renamed by a book update).
+        //we do not prune the saved bookmarks here: a failed book load or a temporarily missing entry must not destroy player data.
+        return BookVisualStateManager.get().getBookmarksFor(this.minecraft.player, this.getBook()).stream()
+                .filter(address -> address.entryId() != null && this.getBook().getEntry(address.entryId()) != null)
+                .toList();
     }
 
     @Override
