@@ -89,7 +89,7 @@ public class ModonomiconNeo {
         //Most registries are handled by common, but creative tabs are easier per loader
         CreativeModeTabRegistry.CREATIVE_MODE_TABS.register(modEventBus);
 
-        //gametests only run for the namespaces in neoforge.enabledGameTestNamespaces, see the gameTestServer run
+        //gametests are only registered when neoforge.enabledGameTestNamespaces lists this mod, see GameTestRegistry
         GameTestRegistry.register(modEventBus);
 
         //directly register event handlers
