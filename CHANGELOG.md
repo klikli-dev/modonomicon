@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [release/v26.4-2.30.2] - 2026-12-26
+### :bug: Bug Fixes
+- [`bc5f60d`](https://github.com/klikli-dev/modonomicon/commit/bc5f60da626e65663414efd85c3b302e1d56978e) - only register gametests when the modonomicon namespace is enabled *(commit by [@klikli-dev](https://github.com/klikli-dev))*
+
+
 ## [release/v26.4-2.30.1] - 2026-12-24
 ### :bug: Bug Fixes
 - [`7393138`](https://github.com/klikli-dev/modonomicon/commit/73931385272a53266c83752926321cba6fe2d64c) - prevent crash when opening bookmarks for removed entries *(commit by [@klikli-dev](https://github.com/klikli-dev))*
@@ -2651,3 +2656,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [release/v26.4-2.29.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.28.3...release/v26.4-2.29.0
 [release/v26.4-2.30.0]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.29.0...release/v26.4-2.30.0
 [release/v26.4-2.30.1]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.30.0...release/v26.4-2.30.1
+[release/v26.4-2.30.2]: https://github.com/klikli-dev/modonomicon/compare/release/v26.4-2.30.1...release/v26.4-2.30.2
